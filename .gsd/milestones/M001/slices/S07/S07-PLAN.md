@@ -38,7 +38,7 @@
 
 ## Tasks
 
-- [ ] **T01: Rebuild the restricted reviewer workflow and route wiring** `est:2h`
+- [x] **T01: Rebuild the restricted reviewer workflow and route wiring** `est:2h`
   - Why: The repo still exposes placeholder dashboard routes and content, so the slice cannot credibly satisfy R006, R007, or R014 until the restricted reviewer queue/detail workflow exists again behind `privateGuard`.
   - Files: `front-end/src/app/features/dashboard/data-access/dashboard-routing.ts`, `front-end/src/app/features/dashboard/layout/dashboard-layout.component.html`, `front-end/src/app/features/dashboard/pages/home/home.component.ts`, `front-end/src/app/features/dashboard/pages/home/home.component.html`, `front-end/src/app/features/dashboard/pages/home/home.component.spec.ts`, `front-end/src/app/features/dashboard/pages/case-detail/case-detail.component.ts`, `front-end/src/app/features/dashboard/pages/case-detail/case-detail.component.html`, `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.ts`
   - Do: Replace `home/analytics/settings` placeholder routing with reviewer moderation routes while preserving the existing `/dashboard` + `privateGuard` auth boundary; convert the current home page into a reviewer queue surface with explicit allegation/review/corroboration/confirmation-style statuses; add a case-detail page and reviewer moderation service/model seam that supports loading a case, changing status, and approving bounded publication; keep test data and UI copy safe and non-identifying; note in the task plan that executors should load the `test` skill for Angular/Karma alignment.
