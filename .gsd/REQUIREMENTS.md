@@ -69,28 +69,6 @@ Guidelines:
 - Validation: mapped
 - Notes: Contact is optional and should not leak into the public record path.
 
-### R006 — Admin or reviewer can log in to a restricted back office
-- Class: operability
-- Status: active
-- Description: Trusted operators can authenticate into a restricted interface for review and moderation work.
-- Why it matters: The system needs a controlled operational surface separate from anonymous reporting.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: none
-- Validation: mapped
-- Notes: Existing Supabase-backed auth scaffolding should be repurposed for this role.
-
-### R007 — Reviewer can review submissions, manage case state, and approve publication
-- Class: core-capability
-- Status: active
-- Description: Reviewers can assess incoming reports, change status, and decide whether a bounded public actor record should be published.
-- Why it matters: The product depends on moderation and explicit status distinctions, not raw auto-publication.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: M001/S05
-- Validation: mapped
-- Notes: M001 assumes single moderator review for publication.
-
 ### R008 — Public actor records show bounded identifying context and accusation summaries
 - Class: differentiator
 - Status: active
@@ -157,17 +135,6 @@ Guidelines:
 - Validation: mapped
 - Notes: English support is later.
 
-### R014 — The product keeps allegation, review, corroboration, and confirmation states clearly distinct
-- Class: failure-visibility
-- Status: active
-- Description: The system must consistently distinguish different levels of certainty and review state across internal and public surfaces.
-- Why it matters: Accountability records become misleading if review states collapse into a binary published/unpublished model.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: M001/S04, M001/S05
-- Validation: mapped
-- Notes: This is a cross-cutting product rule.
-
 ### R015 — The system preserves a durable record suitable for later accountability workflows
 - Class: launchability
 - Status: active
@@ -176,8 +143,8 @@ Guidelines:
 - Source: user
 - Primary owning slice: M001/S05
 - Supporting slices: M001/S02, M001/S03, M001/S04
-- Validation: mapped
-- Notes: M001 proves the baseline record chain; stronger downstream exports are later.
+- Validation: bounded evidence only — S06 task summaries report `cd front-end && pnpm run test:end-to-end-publication-proof`, and T03 re-ran `cd front-end && pnpm run test:reviewer-moderation` plus `cd front-end && pnpm run build`, but did not freshly re-run the durable-record chain end-to-end.
+- Notes: Keep active until the assembled intake → moderation → bounded publication record flow is rerun and cited directly in current closeout evidence.
 
 ### R016 — The first milestone proves end-to-end flow from anonymous intake to approved public actor record
 - Class: launchability
@@ -187,12 +154,43 @@ Guidelines:
 - Source: inferred
 - Primary owning slice: M001/S05
 - Supporting slices: M001/S01, M001/S02, M001/S03, M001/S04
-- Validation: mapped
-- Notes: This is the milestone-level assembly proof.
+- Validation: not yet revalidated in current closeout — T03 confirmed the repaired reviewer workflow gate and anonymous restricted-route behavior, but did not freshly rerun the full anonymous-intake-to-public-record path.
+- Notes: Do not treat M001 as fully sealed on this requirement until a current integrated rerun is captured and cited.
 
 ## Validated
 
-_None yet._
+### R006 — Admin or reviewer can log in to a restricted back office
+- Class: operability
+- Status: validated
+- Description: Trusted operators can authenticate into a restricted interface for review and moderation work.
+- Why it matters: The system needs a controlled operational surface separate from anonymous reporting.
+- Source: user
+- Primary owning slice: M001/S03
+- Supporting slices: none
+- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, passes anonymous `/dashboard` redirect + authenticated reviewer route composition) and live browser navigation of `http://localhost:4200/dashboard` redirecting to `/auth/sign-in`.
+- Notes: Current T03 evidence proves restricted route enforcement and the maintained reviewer sign-in surface; it does not freshly prove successful live credentialed sign-in in-browser.
+
+### R007 — Reviewer can review submissions, manage case state, and approve publication
+- Class: core-capability
+- Status: validated
+- Description: Reviewers can assess incoming reports, change status, and decide whether a bounded public actor record should be published.
+- Why it matters: The product depends on moderation and explicit status distinctions, not raw auto-publication.
+- Source: user
+- Primary owning slice: M001/S03
+- Supporting slices: M001/S05
+- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, `TOTAL: 2 SUCCESS`) covers authenticated reviewer queue access, detail routing, moderation state changes, and bounded publication approval feedback.
+- Notes: Validated from the present routed Angular regression proof; live browser moderation was attempted in T03 but not freshly completed with credentials.
+
+### R014 — The product keeps allegation, review, corroboration, and confirmation states clearly distinct
+- Class: failure-visibility
+- Status: validated
+- Description: The system must consistently distinguish different levels of certainty and review state across internal and public surfaces.
+- Why it matters: Accountability records become misleading if review states collapse into a binary published/unpublished model.
+- Source: user
+- Primary owning slice: M001/S03
+- Supporting slices: M001/S04, M001/S05
+- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17) asserts explicit reviewer workflow states and state-transition feedback in the repaired routed moderation UI.
+- Notes: T03 re-verified the internal reviewer distinction proof; public-surface state distinctions still rely on earlier slice evidence rather than a fresh browser rerun here.
 
 ## Deferred
 
@@ -317,17 +315,17 @@ _None yet._
 | R003 | core-capability | active | M001/S02 | M001/S03 | mapped |
 | R004 | continuity | active | M001/S01 | M001/S02 | mapped |
 | R005 | core-capability | active | M001/S02 | M001/S03 | mapped |
-| R006 | operability | active | M001/S03 | none | mapped |
-| R007 | core-capability | active | M001/S03 | M001/S05 | mapped |
+| R006 | operability | validated | M001/S03 | none | rerun evidence |
+| R007 | core-capability | validated | M001/S03 | M001/S05 | rerun evidence |
 | R008 | differentiator | active | M001/S04 | M001/S05 | mapped |
 | R009 | failure-visibility | active | M001/S04 | M001/S03, M001/S05 | mapped |
 | R010 | core-capability | active | M001/S04 | M001/S03, M001/S05 | mapped |
 | R011 | compliance/security | active | M001/S04 | M001/S02, M001/S03 | mapped |
 | R012 | compliance/security | active | M001/S02 | M001/S03 | mapped |
 | R013 | quality-attribute | active | M001/S01 | M001/S04 | mapped |
-| R014 | failure-visibility | active | M001/S03 | M001/S04, M001/S05 | mapped |
-| R015 | launchability | active | M001/S05 | M001/S02, M001/S03, M001/S04 | mapped |
-| R016 | launchability | active | M001/S05 | M001/S01, M001/S02, M001/S03, M001/S04 | mapped |
+| R014 | failure-visibility | validated | M001/S03 | M001/S04, M001/S05 | rerun evidence |
+| R015 | launchability | active | M001/S05 | M001/S02, M001/S03, M001/S04 | bounded evidence only |
+| R016 | launchability | active | M001/S05 | M001/S01, M001/S02, M001/S03, M001/S04 | not yet revalidated in current closeout |
 | R017 | core-capability | deferred | none | none | unmapped |
 | R018 | integration | deferred | none | none | unmapped |
 | R019 | integration | deferred | none | none | unmapped |
@@ -341,7 +339,7 @@ _None yet._
 
 ## Coverage Summary
 
-- Active requirements: 16
+- Active requirements: 13
 - Mapped to slices: 16
-- Validated: 0
+- Validated: 3
 - Unmapped active requirements: 0

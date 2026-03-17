@@ -66,7 +66,7 @@ This milestone is complete only when all are true:
 - **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
   > After this: A real authenticated reviewer session can access the restricted moderation workflow in the live app, review a submitted report, change status, and approve publication without relying on the browser-only demo shim.
 - **S07: Reviewer workflow regression repair and closeout reconciliation** `risk:medium` `depends:[S06]`
-  > After this: The routed reviewer workflow proof is green again, requirement statuses are reconciled with delivered evidence, and the milestone closeout reflects the real authenticated reviewer path.
+  > After this: The routed reviewer workflow proof is green again, requirement statuses are reconciled with delivered evidence, and the milestone closeout reflects the repaired reviewer proof plus the remaining limits that were not freshly re-run.
 
 ## Boundary Map
 
