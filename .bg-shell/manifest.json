@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "23ce7f32",
+    "label": "worktree-bash",
+    "command": "bash",
+    "cwd": "C:\\Users\\fafv5\\source\\repos\\justice-ledger\\.gsd\\worktrees\\M001",
+    "startedAt": 1773765456956,
+    "processType": "shell",
+    "group": null,
+    "readyPattern": "[$#] $",
+    "readyPort": null,
+    "pid": 87560
+  },
+  {
+    "id": "aaccf54c",
+    "label": "win-shell",
+    "command": "cmd",
+    "cwd": "C:\\Users\\fafv5\\source\\repos\\justice-ledger\\.gsd\\worktrees\\M001",
+    "startedAt": 1773771248561,
+    "processType": "shell",
+    "group": null,
+    "readyPattern": null,
+    "readyPort": null,
+    "pid": 88424
+  },
+  {
+    "id": "a415ef56",
+    "label": "front-end-dev-server",
+    "command": "cmd /c \"cd front-end && pnpm start -- --host 127.0.0.1\"",
+    "cwd": "C:\\Users\\fafv5\\source\\repos\\justice-ledger\\.gsd\\worktrees\\M001",
+    "startedAt": 1773777317042,
+    "processType": "server",
+    "group": null,
+    "readyPattern": null,
+    "readyPort": 4200,
+    "pid": 93876
+  }
+]
