@@ -34,5 +34,17 @@
     "readyPattern": null,
     "readyPort": 4200,
     "pid": 93876
+  },
+  {
+    "id": "a6068dd3",
+    "label": "frontend-dev-server",
+    "command": "cd front-end && pnpm start",
+    "cwd": "C:\\Users\\fafv5\\source\\repos\\justice-ledger",
+    "startedAt": 1773779903349,
+    "processType": "server",
+    "group": "m001-s07",
+    "readyPattern": null,
+    "readyPort": 4200,
+    "pid": 11272
   }
 ]
