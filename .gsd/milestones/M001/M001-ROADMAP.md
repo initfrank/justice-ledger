@@ -24,6 +24,8 @@
 - Moderation and state distinction ambiguity → retire in S03 by proving reviewer workflows can move reports through explicit statuses and prepare bounded publication records.
 - Public record overexposure risk → retire in S04 by proving actor pages only expose approved bounded fields and visible status tags.
 - Assembled system uncertainty → retire in S05 by proving the full live flow from anonymous intake through reviewer approval to public display.
+- Placeholder-credential reviewer proof gap → retire in S06 by proving the restricted moderation workflow with a real authenticated reviewer session instead of a browser-only continuation shim.
+- Reviewer closeout durability and requirement reconciliation gap → retire in S07 by repairing the routed reviewer workflow proof and reconciling milestone evidence/status metadata for final seal.
 
 ## Verification Classes
 
@@ -63,8 +65,14 @@ This milestone is complete only when all are true:
 - [x] **S04: Public actor records and accusation rollups** `risk:medium` `depends:[S03]`
   > After this: A public visitor can see a named actor record with municipality or city, accusation summaries or rollups, and explicit status labels with banned details excluded.
 
-- [ ] **S05: End-to-end publication proof** `risk:medium` `depends:[S04]`
+- [x] **S05: End-to-end publication proof** `risk:medium` `depends:[S04]`
   > After this: The assembled flow works from anonymous intake through moderation to a bounded public actor record backed by live application state.
+
+- [ ] **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
+  > After this: A real authenticated reviewer session can access the restricted moderation workflow in the live app, review a submitted report, change status, and approve publication without relying on the browser-only demo shim.
+
+- [ ] **S07: Reviewer workflow regression repair and closeout reconciliation** `risk:medium` `depends:[S06]`
+  > After this: The routed reviewer workflow proof is green again, requirement statuses are reconciled with delivered evidence, and the milestone closeout reflects the real authenticated reviewer path.
 
 ## Boundary Map
 
