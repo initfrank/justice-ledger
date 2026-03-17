@@ -53,19 +53,19 @@ This milestone is complete only when all are true:
 
 ## Slices
 
-- **S01: Anonymous intake foundation** `risk:high` `depends:[]`
+- [x] **S01: Anonymous intake foundation** `risk:high` `depends:[]`
   > After this: A reporter can submit a Spanish-first report without creating an account and receives a private case token.
-- **S02: Sensitive submission data and evidence handling** `risk:high` `depends:[S01]`
+- [x] **S02: Sensitive submission data and evidence handling** `risk:high` `depends:[S01]`
   > After this: A report can include evidence and optional confidential contact details, and those fields are treated separately from the public record path.
-- **S03: Reviewer moderation workflow** `risk:high` `depends:[S01,S02]`
+- [x] **S03: Reviewer moderation workflow** `risk:high` `depends:[S01,S02]`
   > After this: An authenticated reviewer can inspect incoming reports, manage status, and approve a bounded public record for an actor.
-- **S04: Public actor records and accusation rollups** `risk:medium` `depends:[S03]`
+- [x] **S04: Public actor records and accusation rollups** `risk:medium` `depends:[S03]`
   > After this: A public visitor can see a named actor record with municipality or city, accusation summaries or rollups, and explicit status labels with banned details excluded.
-- **S05: End-to-end publication proof** `risk:medium` `depends:[S04]`
+- [x] **S05: End-to-end publication proof** `risk:medium` `depends:[S04]`
   > After this: The assembled flow works from anonymous intake through moderation to a bounded public actor record backed by live application state.
-- **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
+- [x] **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
   > After this: A real authenticated reviewer session can access the restricted moderation workflow in the live app, review a submitted report, change status, and approve publication without relying on the browser-only demo shim.
-- **S07: Reviewer workflow regression repair and closeout reconciliation** `risk:medium` `depends:[S06]`
+- [x] **S07: Reviewer workflow regression repair and closeout reconciliation** `risk:medium` `depends:[S06]`
   > After this: The routed reviewer workflow proof is green again, requirement statuses are reconciled with delivered evidence, and the milestone closeout reflects the repaired reviewer proof plus the remaining limits that were not freshly re-run.
 
 ## Boundary Map

@@ -10,7 +10,7 @@ Safe, structured preservation of abuse reports that can become bounded public ac
 
 ## Current State
 
-The repository already contains an Angular front-end scaffold with standalone routing, a landing page, dashboard pages, and Supabase-backed authentication intended for authenticated users. That existing auth path is useful for reviewer and admin access, but the anonymous reporter flow, case-token workflow, evidence handling path, moderation workflow, public actor records, and safety-specific publication boundaries have not been built yet.
+M001 has established the baseline Witness Ledger product loop in the real Angular app. The repository now contains a Spanish-first anonymous intake route with private `JL-...` token issuance, separated confidential contact/evidence companion records, a restricted reviewer moderation workflow under `/dashboard`, and bounded public actor records under `/actores` derived only from publication candidates. Current closeout evidence freshly re-verifies the reviewer routed regression gate, anonymous reviewer-route protection, and production build, while the strongest end-to-end milestone proof still partly relies on earlier slice evidence rather than a fresh closeout rerun.
 
 ## Architecture / Key Patterns
 
@@ -22,7 +22,7 @@ See `.gsd/REQUIREMENTS.md` for the explicit capability contract, requirement sta
 
 ## Milestone Sequence
 
-- [ ] M001: Safe intake and controlled review baseline — Anonymous reporting, reviewer moderation, and bounded public actor records work end-to-end.
+- [x] M001: Safe intake and controlled review baseline — Anonymous intake, restricted reviewer moderation, and bounded public actor records are assembled in the real app, with milestone closeout noting that the freshest reviewer/build proof is current while the strongest end-to-end seal still partly depends on prior slice reruns.
 - [ ] M002: Trust, safety, and evidence hardening — Stronger redaction, evidence integrity, auditability, and operational safeguards are made real.
 - [ ] M003: Pattern analysis and structured linking — Duplicate detection, clustering, and reviewer-side pattern analysis surface repeat abuse more effectively.
 - [ ] M004: External collaboration and controlled publishing — Partner workflows, structured exports, and broader controlled visibility are added.
