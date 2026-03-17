@@ -1,0 +1,16 @@
+# Decisions Register
+
+<!-- Append-only. Never edit or remove existing rows.
+     To reverse a decision, add a new row that supersedes it.
+     Read this file at the start of any planning or research phase. -->
+
+| # | When | Scope | Decision | Choice | Rationale | Revisable? |
+|---|------|-------|----------|--------|-----------|------------|
+| D001 | M001 | arch | Restricted operator auth platform | Reuse Supabase-backed auth for admin/reviewer access | Existing scaffold already uses Supabase auth and the user wants login primarily for restricted operational access | Yes — if later operational constraints require a different auth boundary |
+| D002 | M001 | pattern | Reporter identity model | Anonymous intake without normal public accounts | The primary user loop must not require ordinary account creation | No |
+| D003 | M001 | pattern | Anonymous continuity method | Private case token only | The user explicitly chose token-only recovery for M001 | Yes — if later milestones require stronger recovery without harming anonymity |
+| D004 | M001 | product | Public record surface in baseline | Bounded public actor record with name, municipality/city, accusation summaries or rollups, and status label | The user wants real public accountability in M001, but with a narrower and safer public surface than raw report publication | Yes — later milestones may broaden or further tighten the surface |
+| D005 | M001 | safety | Publicly banned detail classes | No exact addresses, phone numbers, family details, reporter clues, or witness identity on public records | The user defined these as non-negotiable public redaction boundaries | No |
+| D006 | M001 | workflow | Publication review bar in baseline | Single moderator review can approve publication | The user explicitly chose single moderator approval for M001 even though it may be tightened later | Yes — likely candidate for later tightening |
+| D007 | M001 | quality | Primary product language for baseline | Spanish-first public and reporter-facing surfaces | The project targets Cuba and the user wants Spanish-first baseline behavior | Yes — English support is planned later |
+| D008 | M001 | data | Optional corroboration channel | Reporter may provide confidential contact information to accelerate moderator corroboration | The user wants moderators to be able to follow up when contact is provided, without making contact mandatory | Yes |
