@@ -12,6 +12,7 @@ Agents read this before every unit. Add entries when you discover something wort
 
 | # | Pattern | Where | Notes |
 |---|---------|-------|-------|
+| P001 | the font end folder is the original git repo I cloned, I want the git file to be at the top level folder to be able to push front and back end folders into the cloned project | — | M001/S06 |
 
 ## Lessons Learned
 
