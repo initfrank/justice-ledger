@@ -68,7 +68,7 @@ This milestone is complete only when all are true:
 - [x] **S05: End-to-end publication proof** `risk:medium` `depends:[S04]`
   > After this: The assembled flow works from anonymous intake through moderation to a bounded public actor record backed by live application state.
 
-- [ ] **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
+- [x] **S06: Authenticated reviewer proof hardening** `risk:high` `depends:[S03,S05]`
   > After this: A real authenticated reviewer session can access the restricted moderation workflow in the live app, review a submitted report, change status, and approve publication without relying on the browser-only demo shim.
 
 - [ ] **S07: Reviewer workflow regression repair and closeout reconciliation** `risk:medium` `depends:[S06]`
