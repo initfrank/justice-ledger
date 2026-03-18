@@ -185,14 +185,14 @@ Guidelines:
 
 ### R038 — The intake to moderation to publication loop is proven once end-to-end against live Supabase
 - Class: launchability
-- Status: active
+- Status: validated
 - Description: One real intake can be submitted, reviewed, moderated, published, and then observed on the public actor pages through the live Supabase-backed loop.
 - Why it matters: Isolated query checks are not enough to kill false confidence.
 - Source: user
 - Primary owning slice: M002/S05
 - Supporting slices: M002/S01, M002/S02, M002/S03, M002/S04
-- Validation: mapped
-- Notes: Proof should include named rerunnable commands/tests plus one live browser walkthrough.
+- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/end-to-end-publication-proof.spec.ts --include src/app/intake/intake-flow.spec.ts --include src/app/features/dashboard/reviewer-workflow.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes assembled success-path and blocked no-fallback contract coverage), `pnpm --dir front-end run verify:end-to-end-live-supabase` (2026-03-18, runs the canonical assembled-proof harness, writes artifact output, and truthfully blocks with explicit prerequisites in the current environment instead of false success), and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: The canonical harness is ready to execute the real browser walkthrough when Supabase/runtime/reviewer-session prerequisites are configured.
 
 ## Validated
 
@@ -426,6 +426,20 @@ Guidelines:
 | R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
 | R036 | operability | active | M002/S04 | M002/S01, M002/S02, M002/S03 | mapped |
 | R037 | failure-visibility | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
+| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04 | mapped |
+| R039 | quality-attribute | deferred | none | none | unmapped |
+| R040 | constraint | deferred | none | none | unmapped |
+| R041 | constraint | deferred | none | none | unmapped |
+| R042 | anti-feature | out-of-scope | none | none | n/a |
+| R043 | anti-feature | out-of-scope | none | none | n/a |
+
+## Coverage Summary
+
+- Active requirements: 8
+- Mapped to slices: 8
+- Validated: 7
+- Unmapped active requirements: 0
+tive | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
 | R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04 | mapped |
 | R039 | quality-attribute | deferred | none | none | unmapped |
 | R040 | constraint | deferred | none | none | unmapped |

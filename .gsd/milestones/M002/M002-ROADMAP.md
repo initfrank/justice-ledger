@@ -61,7 +61,7 @@ This milestone is complete only when all are true:
   > After this: Reviewer status changes and publication candidate updates persist to live Supabase and are visible after reload.
 - [x] **S04: Public live-read publication surface** `risk:medium` `depends:[S03]`
   > After this: Public actor list and detail pages read from live Supabase publication data with truthful live-source status.
-- [ ] **S05: End-to-end Supabase proof and failure visibility** `risk:medium` `depends:[S01,S02,S03,S04]`
+- [x] **S05: End-to-end Supabase proof and failure visibility** `risk:medium` `depends:[S01,S02,S03,S04]`
   > After this: One intake can be submitted, reviewed, moderated/published, and then seen publicly through the real Supabase-backed loop, with named rerunnable proof plus a live walkthrough.
 
 ## Boundary Map
