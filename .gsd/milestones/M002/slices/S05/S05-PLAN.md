@@ -20,6 +20,7 @@
 
 - `pnpm --dir front-end test --watch=false --include src/app/end-to-end-publication-proof.spec.ts --include src/app/intake/intake-flow.spec.ts --include src/app/features/dashboard/reviewer-workflow.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts`
 - `pnpm --dir front-end run verify:end-to-end-live-supabase`
+- `pnpm --dir front-end run verify:end-to-end-live-supabase` with one or more required env/session prerequisites intentionally absent to confirm explicit blocked reasons are emitted for the assembled proof surface.
 - `pnpm --dir front-end run build`
 
 ## Observability / Diagnostics
@@ -37,7 +38,7 @@
 
 ## Tasks
 
-- [ ] **T01: Add the named end-to-end verification command and live preflight harness** `est:1.5h`
+- [x] **T01: Add the named end-to-end verification command and live preflight harness** `est:1.5h`
   - Why: S05 needs a canonical rerunnable entrypoint for R038 so the assembled live loop is not proven only by ad hoc manual steps or slice-local commands.
   - Files: `front-end/package.json`, `front-end/scripts/verify-end-to-end-live-supabase.mjs`, `front-end/scripts/verify-intake-live-supabase.mjs`, `front-end/src/app/core/services/supabase.service.ts`
   - Do: Add `verify:end-to-end-live-supabase` to `front-end/package.json`; create a Supabase/live-runtime preflight script in `front-end/scripts/` that checks required env/session prerequisites, names the full `/intake` → `/dashboard` → `/actores` flow, and reports actionable blocked reasons without exposing secrets; reuse the S01 verification style where sensible instead of inventing a separate status language.
