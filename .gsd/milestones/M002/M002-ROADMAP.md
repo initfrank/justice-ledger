@@ -63,6 +63,8 @@ This milestone is complete only when all are true:
   > After this: Public actor list and detail pages read from live Supabase publication data with truthful live-source status.
 - [x] **S05: End-to-end Supabase proof and failure visibility** `risk:medium` `depends:[S01,S02,S03,S04]`
   > After this: One intake can be submitted, reviewed, moderated/published, and then seen publicly through the real Supabase-backed loop, with named rerunnable proof plus a live walkthrough.
+- [ ] **S06: Successful live end-to-end Supabase walkthrough proof** `risk:medium` `depends:[S05]`
+  > After this: The canonical `verify:end-to-end-live-supabase` harness is executed in a fully prepared environment, one real intake is submitted through `/intake`, reviewed and moderated through `/dashboard`, published to `publication_candidates`, and then confirmed on `/actores` and `/actores/:slug`, with successful artifact output captured and linked in milestone closeout.
 
 ## Boundary Map
 
