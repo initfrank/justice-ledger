@@ -20,6 +20,7 @@
 ## Verification
 
 - `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts`
+- `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --reporter=spec`
 - `pnpm --dir front-end run test:reviewer-moderation`
 - `pnpm --dir front-end run build`
 
@@ -38,7 +39,7 @@
 
 ## Tasks
 
-- [ ] **T01: Convert public publication reads to the live Supabase truthfulness contract** `est:1.5h`
+- [x] **T01: Convert public publication reads to the live Supabase truthfulness contract** `est:1.5h`
   - Why: The service seam still allows config-driven demo branching, so the public product loop can look healthy even when live publication reads are blocked.
   - Files: `front-end/src/app/features/public-records/data-access/public-actor-records.service.ts`, `front-end/src/app/features/public-records/data-access/public-actor-records.service.spec.ts`, `front-end/src/app/features/public-records/models/public-actor-record.model.ts`
   - Do: Refactor the public-record service to treat Supabase as the only authoritative main-path read source, report blocked live-read states instead of switching to demo/local storage, preserve the existing visible-status filtering/grouping/slug behavior and bounded public model, and add/replace service specs that prove successful `publication_candidates` reads, blocked missing-client/config/read-error behavior, no silent fallback, and bounded-public output shape. Note in the task plan that executors should load the `vercel-react-best-practices` skill only as a lightweight reference for Angular/React data-flow discipline, not for performance-driven scope expansion.
