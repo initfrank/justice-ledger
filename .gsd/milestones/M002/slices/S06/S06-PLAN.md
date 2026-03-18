@@ -38,7 +38,7 @@
 
 ## Tasks
 
-- [ ] **T01: Prepare the live verification environment and harden the canonical harness only where the real run proves it brittle** `est:1.5h`
+- [x] **T01: Prepare the live verification environment and harden the canonical harness only where the real run proves it brittle** `est:1.5h`
   - Why: S06 only succeeds if the existing canonical command can actually start and traverse the real runtime with truthful readiness signals; the first increment is to supply the missing live prerequisites, run the command unchanged first, and then apply only minimal fixes if a real harness/auth/readiness defect appears.
   - Files: `front-end/scripts/verify-end-to-end-live-supabase.mjs`, `front-end/src/app/core/auth/data-access/auth.service.ts`, `front-end/src/app/core/auth/features/auth-sign-in/auth-sign-in.component.ts`, `front-end/package.json`
   - Do: Securely collect and apply any missing local env secrets/session prerequisites needed for `verify:end-to-end-live-supabase`; run the canonical command unchanged first; inspect the latest artifact directory to determine whether any failure is still just environment readiness or a genuine harness/runtime defect; if the live run exposes brittleness, patch only the smallest seam needed (likely harness preflight/session bootstrap/auth readiness or a selector/readiness assumption) while preserving the same canonical command, artifact location, and no-fallback blocked diagnostics.
