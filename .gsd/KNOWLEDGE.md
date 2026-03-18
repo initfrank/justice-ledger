@@ -13,8 +13,10 @@ Agents read this before every unit. Add entries when you discover something wort
 | # | Pattern | Where | Notes |
 |---|---------|-------|-------|
 | P001 | the font end folder is the original git repo I cloned, I want the git file to be at the top level folder to be able to push front and back end folders into the cloned project | — | M001/S06 |
+| P002 | current Supabase-backed M001 shape uses write tables `intake_reports`, `intake_report_confidential_contacts`, `intake_report_evidence`, reviewer/public tables `reviewer_moderation_records`, `publication_candidates`, and a read view `intake_report_companions` with RLS split between anonymous intake/public reads and authenticated reviewer access | Supabase project for justice-ledger | Added during manual schema setup after milestone closeout |
 
 ## Lessons Learned
 
 | # | What Happened | Root Cause | Fix | Scope |
 |---|--------------|------------|-----|-------|
+| L001 | Reviewer Supabase reads expected `intake_report_companions` while intake writes landed in separate confidential-contact and evidence tables. | The app’s reviewer read path and intake write path were not using the same raw table seam. | Added a Supabase view `intake_report_companions` that composes the separate write tables into the shape expected by `ReviewerModerationService`. | M001 manual Supabase setup |

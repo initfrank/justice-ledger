@@ -105,6 +105,7 @@ Requirements that remain active because current closeout evidence is still bound
 - The core M001 seams are now real and should be preserved: anonymous intake writes report-core and confidential companions separately, reviewer workflow operates on that split, and public actor pages read only publication candidates.
 - In this repo/harness, named package scripts are the trustworthy proof surfaces. Prefer `pnpm run test:intake-flow`, `test:intake-service`, `test:reviewer-moderation`, `test:public-actor-records`, and `test:end-to-end-publication-proof` over forwarded generic Angular CLI forms.
 - Current milestone truth is asymmetrical: reviewer workflow regression proof is freshly rerunnable, but the strongest end-to-end milestone seal still depends on earlier S05/S06 evidence. If M002 needs to build on M001 with high confidence, re-run the full integrated proof first.
+- The live Supabase project now carries the M001 baseline schema manually: `intake_reports`, `intake_report_confidential_contacts`, `intake_report_evidence`, `reviewer_moderation_records`, `publication_candidates`, plus the `intake_report_companions` view and the initial anonymous/public vs authenticated-reviewer RLS split.
 
 ### What's fragile
 - Reviewer live auth remains the thinnest proof area — current closeout re-proved anonymous route protection and automated routed moderation, but not fresh credentialed browser progression, so auth/runtime configuration drift could hide there.
