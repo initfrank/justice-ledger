@@ -38,24 +38,24 @@ Guidelines:
 
 ### R029 — Reviewer queue reads live Supabase report data
 - Class: core-capability
-- Status: active
+- Status: validated
 - Description: Reviewer queue data comes from live Supabase-backed report records rather than demo/local data.
 - Why it matters: Review cannot be trusted if the queue surface is detached from the real database.
 - Source: user
 - Primary owning slice: M002/S02
 - Supporting slices: M002/S05
-- Validation: mapped
-- Notes: Includes explicit source/failure truth on the reviewer surface.
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live queue reads, blocked-live-read attribution, no silent demo/local fallback) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Includes explicit source/failure truth on the reviewer surface and the named reviewer fast gate remains rerunnable.
 
 ### R030 — Reviewer case detail reads live Supabase report, companion, moderation, and publication-candidate data
 - Class: core-capability
-- Status: active
+- Status: validated
 - Description: Reviewer case detail loads the live case record shape from Supabase-backed sources used by the real moderation loop.
 - Why it matters: Queue-only proof is not enough; reviewers need truthful detail data to work cases.
 - Source: user
 - Primary owning slice: M002/S02
 - Supporting slices: M002/S03, M002/S05
-- Validation: mapped
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live case-detail reads, dependency-specific blocked-live-read visibility, and redacted diagnostics) and `pnpm --dir front-end run build` (2026-03-18, passes).
 - Notes: Includes `intake_report_companions` and current moderation/publication joins.
 
 ### R031 — Reviewer moderation state changes persist to live Supabase
@@ -369,8 +369,8 @@ Guidelines:
 | R026 | constraint | out-of-scope | none | none | n/a |
 | R027 | primary-user-loop | active | M002/S01 | M002/S05 | mapped |
 | R028 | failure-visibility | active | M002/S01 | M002/S05 | mapped |
-| R029 | core-capability | active | M002/S02 | M002/S05 | mapped |
-| R030 | core-capability | active | M002/S02 | M002/S03, M002/S05 | mapped |
+| R029 | core-capability | validated | M002/S02 | M002/S05 | rerun evidence |
+| R030 | core-capability | validated | M002/S02 | M002/S03, M002/S05 | rerun evidence |
 | R031 | core-capability | active | M002/S03 | M002/S05 | mapped |
 | R032 | core-capability | active | M002/S03 | M002/S04, M002/S05 | mapped |
 | R033 | differentiator | active | M002/S04 | M002/S05 | mapped |
@@ -387,7 +387,7 @@ Guidelines:
 
 ## Coverage Summary
 
-- Active requirements: 12
-- Mapped to slices: 12
-- Validated: 3
+- Active requirements: 10
+- Mapped to slices: 10
+- Validated: 5
 - Unmapped active requirements: 0
