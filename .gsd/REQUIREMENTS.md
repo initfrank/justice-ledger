@@ -23,7 +23,7 @@ Guidelines:
 - Primary owning slice: M002/S01
 - Supporting slices: M002/S05
 - Validation: mapped
-- Notes: Covers the real intake write path, not a demo-storage fallback.
+- Notes: Slice proof establishes the truthful live-write contract and no-fallback posture, but milestone closeout still lacks a fresh successful assembled live browser submission artifact.
 
 ### R028 — Intake submission returns truthful success or failure based on the live write path
 - Class: failure-visibility
@@ -34,51 +34,7 @@ Guidelines:
 - Primary owning slice: M002/S01
 - Supporting slices: M002/S05
 - Validation: mapped
-- Notes: Includes policy/readback/config failure handling.
-
-### R029 — Reviewer queue reads live Supabase report data
-- Class: core-capability
-- Status: validated
-- Description: Reviewer queue data comes from live Supabase-backed report records rather than demo/local data.
-- Why it matters: Review cannot be trusted if the queue surface is detached from the real database.
-- Source: user
-- Primary owning slice: M002/S02
-- Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live queue reads, blocked-live-read attribution, no silent demo/local fallback) and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Includes explicit source/failure truth on the reviewer surface and the named reviewer fast gate remains rerunnable.
-
-### R030 — Reviewer case detail reads live Supabase report, companion, moderation, and publication-candidate data
-- Class: core-capability
-- Status: validated
-- Description: Reviewer case detail loads the live case record shape from Supabase-backed sources used by the real moderation loop.
-- Why it matters: Queue-only proof is not enough; reviewers need truthful detail data to work cases.
-- Source: user
-- Primary owning slice: M002/S02
-- Supporting slices: M002/S03, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live case-detail reads, dependency-specific blocked-live-read visibility, and redacted diagnostics) and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Includes `intake_report_companions` and current moderation/publication joins.
-
-### R031 — Reviewer moderation state changes persist to live Supabase
-- Class: core-capability
-- Status: validated
-- Description: Reviewer status changes are written to the live Supabase moderation record path and remain visible after reload.
-- Why it matters: The reviewer loop is only half real if reads work but moderation persistence does not.
-- Source: user
-- Primary owning slice: M002/S03
-- Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live moderation writes, blocked no-fallback write telemetry, partial write visibility, and reload-visible persisted state) and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Covers `reviewer_moderation_records` persistence.
-
-### R032 — Reviewer publication candidate writes persist to live Supabase
-- Class: core-capability
-- Status: validated
-- Description: Reviewer publication-candidate edits are written to live Supabase and feed the public publication surface.
-- Why it matters: Public actor records are not trustworthy unless the reviewer publication seam is real.
-- Source: user
-- Primary owning slice: M002/S03
-- Supporting slices: M002/S04, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live publication-candidate writes, preserved persisted row shape, blocked no-fallback write telemetry, and reload-visible reviewer state) and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Covers `publication_candidates` persistence.
+- Notes: Includes policy/readback/config failure handling; slice proof is strong, but the milestone’s assembled live walkthrough remains blocked before final integrated acceptance.
 
 ### R035 — Production-path demo fallback is disabled for intake, reviewer, and public record flows
 - Class: constraint
@@ -89,88 +45,7 @@ Guidelines:
 - Primary owning slice: M002/S01
 - Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
 - Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes no-fallback public proof on service + routes), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked public/read proof without demo-storage fallback), `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes upstream reviewer no-fallback regression gate), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Local-only testing accommodations can be handled separately, but not on the real product loop.
-
-### R037 — Live-path failures are explicit and actionable for operators
-- Class: failure-visibility
-- Status: active
-- Description: When the live Supabase path fails because of policy, config, schema drift, or similar issues, the product exposes a clear, actionable failure state for operators.
-- Why it matters: The milestone is about truthfulness, not just plumbing.
-- Source: user
-- Primary owning slice: M002/S01
-- Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes blocked public live-read telemetry with blocking phase, completed phases, source, and redacted diagnostics), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked public route observability and no-fallback visibility in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Reporter/public messaging can stay more generic while operators get more actionable diagnostics.
-
-## Validated
-
-### R006 — Admin or reviewer can log in to a restricted back office
-- Class: operability
-- Status: validated
-- Description: Trusted operators can authenticate into a restricted interface for review and moderation work.
-- Why it matters: The system needs a controlled operational surface separate from anonymous reporting.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: none
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, passes anonymous `/dashboard` redirect + authenticated reviewer route composition) and live browser navigation of `http://localhost:4200/dashboard` redirecting to `/auth/sign-in`.
-- Notes: Current T03 evidence proves restricted route enforcement and the maintained reviewer sign-in surface; it does not freshly prove successful live credentialed sign-in in-browser.
-
-### R007 — Reviewer can review submissions, manage case state, and approve publication
-- Class: core-capability
-- Status: validated
-- Description: Reviewers can assess incoming reports, change status, and decide whether a bounded public actor record should exist.
-- Why it matters: The product depends on moderation and explicit status distinctions, not raw auto-publication.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: M001/S05
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, `TOTAL: 2 SUCCESS`) covers authenticated reviewer queue access, detail routing, moderation state changes, and bounded publication approval feedback.
-- Notes: Validated from the present routed Angular regression proof; live browser moderation was attempted in T03 but not freshly completed with credentials.
-
-### R014 — The product keeps allegation, review, corroboration, and confirmation states clearly distinct
-- Class: failure-visibility
-- Status: validated
-- Description: The system must consistently distinguish different levels of certainty and review state across internal and public surfaces.
-- Why it matters: Accountability records become misleading if review states collapse into a binary published/unpublished model.
-- Source: user
-- Primary owning slice: M001/S03
-- Supporting slices: M001/S04, M001/S05
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17) asserts explicit reviewer workflow states and state-transition feedback in the repaired routed moderation UI.
-- Notes: T03 re-verified the internal reviewer distinction proof; public-surface state distinctions still rely on earlier slice evidence rather than a fresh browser rerun here.
-
-### R033 — Public actor list reads from live Supabase publication data
-- Class: differentiator
-- Status: validated
-- Description: The public actor list is populated from the live Supabase publication path.
-- Why it matters: Discovery pages should not present demo data as real publication state.
-- Source: user
-- Primary owning slice: M002/S04
-- Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes live-only public list service + route proof), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes truthful blocked public-list proof in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Preserves bounded public behavior while making the source truthful.
-
-### R034 — Public actor detail reads from live Supabase publication data
-- Class: differentiator
-- Status: validated
-- Description: Public actor detail pages load from live Supabase publication data.
-- Why it matters: Detail pages are a core public proof surface for publication correctness.
-- Source: user
-- Primary owning slice: M002/S04
-- Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes bounded slug/detail proof against live-only public reads), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked detail/list public truthfulness coverage in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Applies to `/actores/:slug`.
-
-### R036 — Relevant surfaces expose truthful source or status indicators for live Supabase paths
-- Class: operability
-- Status: validated
-- Description: Intake, reviewer, and public record surfaces expose whether they are using live Supabase data or are in an explicit failure state.
-- Why it matters: Operators need to tell quickly whether the page is truthful about its data source.
-- Source: user
-- Primary owning slice: M002/S04
-- Supporting slices: M002/S01, M002/S02, M002/S03
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes public service + route telemetry proof for source, liveReadStatus, fallbackDisabled, blockingPhase, and completedPhases), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes public observability rendering on blocked live reads in the current environment), `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, preserves upstream reviewer truth surfaces), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Signals should stay operator-meaningful without making public UX noisy.
-
-## Deferred
+- Notes: Local-only testing accommodations can be handled separately, but not on the real product loop. Kept active at milestone closeout because the assembled live walkthrough still failed before the full product loop could be witnessed successfully.
 
 ### R037 — Live-path failures are explicit and actionable for operators
 - Class: failure-visibility
@@ -181,7 +56,7 @@ Guidelines:
 - Primary owning slice: M002/S01
 - Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
 - Validation: mapped
-- Notes: Reporter/public messaging can stay more generic while operators get more actionable diagnostics.
+- Notes: Reporter/public messaging can stay more generic while operators get more actionable diagnostics. The current canonical artifact set demonstrates this behavior, but the requirement remains open with the blocked assembled proof bar.
 
 ### R038 — The intake to moderation to publication loop is proven once end-to-end against live Supabase
 - Class: launchability
@@ -228,6 +103,83 @@ Guidelines:
 - Supporting slices: M001/S04, M001/S05
 - Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17) asserts explicit reviewer workflow states and state-transition feedback in the repaired routed moderation UI.
 - Notes: T03 re-verified the internal reviewer distinction proof; public-surface state distinctions still rely on earlier slice evidence rather than a fresh browser rerun here.
+
+### R029 — Reviewer queue reads live Supabase report data
+- Class: core-capability
+- Status: validated
+- Description: Reviewer queue data comes from live Supabase-backed report records rather than demo/local data.
+- Why it matters: Review cannot be trusted if the queue surface is detached from the real database.
+- Source: user
+- Primary owning slice: M002/S02
+- Supporting slices: M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live queue reads, blocked-live-read attribution, no silent demo/local fallback) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Includes explicit source/failure truth on the reviewer surface and the named reviewer fast gate remains rerunnable.
+
+### R030 — Reviewer case detail reads live Supabase report, companion, moderation, and publication-candidate data
+- Class: core-capability
+- Status: validated
+- Description: Reviewer case detail loads the live case record shape from Supabase-backed sources used by the real moderation loop.
+- Why it matters: Queue-only proof is not enough; reviewers need truthful detail data to work cases.
+- Source: user
+- Primary owning slice: M002/S02
+- Supporting slices: M002/S03, M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live case-detail reads, dependency-specific blocked-live-read visibility, and redacted diagnostics) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Includes `intake_report_companions` and current moderation/publication joins.
+
+### R031 — Reviewer moderation state changes persist to live Supabase
+- Class: core-capability
+- Status: validated
+- Description: Reviewer status changes are written to the live Supabase moderation record path and remain visible after reload.
+- Why it matters: The reviewer loop is only half real if reads work but moderation persistence does not.
+- Source: user
+- Primary owning slice: M002/S03
+- Supporting slices: M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live moderation writes, blocked no-fallback write telemetry, partial write visibility, and reload-visible persisted state) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Covers `reviewer_moderation_records` persistence.
+
+### R032 — Reviewer publication candidate writes persist to live Supabase
+- Class: core-capability
+- Status: validated
+- Description: Reviewer publication-candidate edits are written to live Supabase and feed the public publication surface.
+- Why it matters: Public actor records are not trustworthy unless the reviewer publication seam is real.
+- Source: user
+- Primary owning slice: M002/S03
+- Supporting slices: M002/S04, M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live publication-candidate writes, preserved persisted row shape, blocked no-fallback write telemetry, and reload-visible reviewer state) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Covers `publication_candidates` persistence.
+
+### R033 — Public actor list reads from live Supabase publication data
+- Class: differentiator
+- Status: validated
+- Description: The public actor list is populated from the live Supabase publication path.
+- Why it matters: Discovery pages should not present demo data as real publication state.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes live-only public list service + route proof), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes truthful blocked public-list proof in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Preserves bounded public behavior while making the source truthful.
+
+### R034 — Public actor detail reads from live Supabase publication data
+- Class: differentiator
+- Status: validated
+- Description: Public actor detail pages load from live Supabase publication data.
+- Why it matters: Detail pages are a core public proof surface for publication correctness.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S05
+- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes bounded slug/detail proof against live-only public reads), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked detail/list public truthfulness coverage in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Applies to `/actores/:slug`.
+
+### R036 — Relevant surfaces expose truthful source or status indicators for live Supabase paths
+- Class: operability
+- Status: validated
+- Description: Intake, reviewer, and public record surfaces expose whether they are using live Supabase data or are in an explicit failure state.
+- Why it matters: Operators need to tell quickly whether the page is truthful about its data source.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S01, M002/S02, M002/S03
+- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes public service + route telemetry proof for source, liveReadStatus, fallbackDisabled, blockingPhase, and completedPhases), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes public observability rendering on blocked live reads in the current environment), `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, preserves upstream reviewer truth surfaces), and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: Signals should stay operator-meaningful without making public UX noisy.
 
 ## Deferred
 
@@ -390,7 +342,7 @@ Guidelines:
 ### R043 — Calling M002 complete based only on isolated query checks without assembled live proof
 - Class: anti-feature
 - Status: out-of-scope
-- Description: The milestone cannot be declared done using only piecemeal query validation without one assembled live intake → moderation → publication proof.
+- Description: The milestone cannot be declared done based only on piecemeal query validation without one assembled live intake → moderation → publication proof.
 - Why it matters: The user explicitly wants false confidence eliminated, which requires assembled proof.
 - Source: inferred
 - Primary owning slice: none
@@ -421,12 +373,12 @@ Guidelines:
 | R030 | core-capability | validated | M002/S02 | M002/S03, M002/S05 | rerun evidence |
 | R031 | core-capability | validated | M002/S03 | M002/S05 | rerun evidence |
 | R032 | core-capability | validated | M002/S03 | M002/S04, M002/S05 | rerun evidence |
-| R033 | differentiator | active | M002/S04 | M002/S05 | mapped |
-| R034 | differentiator | active | M002/S04 | M002/S05 | mapped |
-| R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
-| R036 | operability | active | M002/S04 | M002/S01, M002/S02, M002/S03 | mapped |
+| R033 | differentiator | validated | M002/S04 | M002/S05 | rerun evidence |
+| R034 | differentiator | validated | M002/S04 | M002/S05 | rerun evidence |
+| R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | rerun evidence |
+| R036 | operability | validated | M002/S04 | M002/S01, M002/S02, M002/S03 | rerun evidence |
 | R037 | failure-visibility | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
-| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04 | mapped |
+| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04, M002/S06 | rerun evidence |
 | R039 | quality-attribute | deferred | none | none | unmapped |
 | R040 | constraint | deferred | none | none | unmapped |
 | R041 | constraint | deferred | none | none | unmapped |
@@ -435,21 +387,7 @@ Guidelines:
 
 ## Coverage Summary
 
-- Active requirements: 8
-- Mapped to slices: 8
-- Validated: 7
-- Unmapped active requirements: 0
-tive | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
-| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04 | mapped |
-| R039 | quality-attribute | deferred | none | none | unmapped |
-| R040 | constraint | deferred | none | none | unmapped |
-| R041 | constraint | deferred | none | none | unmapped |
-| R042 | anti-feature | out-of-scope | none | none | n/a |
-| R043 | anti-feature | out-of-scope | none | none | n/a |
-
-## Coverage Summary
-
-- Active requirements: 8
-- Mapped to slices: 8
-- Validated: 7
+- Active requirements: 5
+- Mapped to slices: 5
+- Validated: 8
 - Unmapped active requirements: 0
