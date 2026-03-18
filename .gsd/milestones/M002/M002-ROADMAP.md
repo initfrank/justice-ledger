@@ -57,7 +57,7 @@ This milestone is complete only when all are true:
   > After this: Anonymous intake writes to live Supabase, success reflects the real write path, and broken write/policy states fail visibly instead of falling back silently.
 - [x] **S02: Reviewer live-read surface** `risk:high` `depends:[S01]`
   > After this: Reviewer queue and case detail load from live Supabase tables/view, with truthful source/failure indicators on the reviewer surface.
-- [ ] **S03: Reviewer persistence to live moderation data** `risk:high` `depends:[S02]`
+- [x] **S03: Reviewer persistence to live moderation data** `risk:high` `depends:[S02]`
   > After this: Reviewer status changes and publication candidate updates persist to live Supabase and are visible after reload.
 - [ ] **S04: Public live-read publication surface** `risk:medium` `depends:[S03]`
   > After this: Public actor list and detail pages read from live Supabase publication data with truthful live-source status.

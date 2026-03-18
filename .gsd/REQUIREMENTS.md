@@ -60,24 +60,24 @@ Guidelines:
 
 ### R031 — Reviewer moderation state changes persist to live Supabase
 - Class: core-capability
-- Status: active
+- Status: validated
 - Description: Reviewer status changes are written to the live Supabase moderation record path and remain visible after reload.
 - Why it matters: The reviewer loop is only half real if reads work but moderation persistence does not.
 - Source: user
 - Primary owning slice: M002/S03
 - Supporting slices: M002/S05
-- Validation: mapped
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live moderation writes, blocked no-fallback write telemetry, partial write visibility, and reload-visible persisted state) and `pnpm --dir front-end run build` (2026-03-18, passes).
 - Notes: Covers `reviewer_moderation_records` persistence.
 
 ### R032 — Reviewer publication candidate writes persist to live Supabase
 - Class: core-capability
-- Status: active
+- Status: validated
 - Description: Reviewer publication-candidate edits are written to live Supabase and feed the public publication surface.
 - Why it matters: Public actor records are not trustworthy unless the reviewer publication seam is real.
 - Source: user
 - Primary owning slice: M002/S03
 - Supporting slices: M002/S04, M002/S05
-- Validation: mapped
+- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live publication-candidate writes, preserved persisted row shape, blocked no-fallback write telemetry, and reload-visible reviewer state) and `pnpm --dir front-end run build` (2026-03-18, passes).
 - Notes: Covers `publication_candidates` persistence.
 
 ### R033 — Public actor list reads from live Supabase publication data
@@ -371,8 +371,8 @@ Guidelines:
 | R028 | failure-visibility | active | M002/S01 | M002/S05 | mapped |
 | R029 | core-capability | validated | M002/S02 | M002/S05 | rerun evidence |
 | R030 | core-capability | validated | M002/S02 | M002/S03, M002/S05 | rerun evidence |
-| R031 | core-capability | active | M002/S03 | M002/S05 | mapped |
-| R032 | core-capability | active | M002/S03 | M002/S04, M002/S05 | mapped |
+| R031 | core-capability | validated | M002/S03 | M002/S05 | rerun evidence |
+| R032 | core-capability | validated | M002/S03 | M002/S04, M002/S05 | rerun evidence |
 | R033 | differentiator | active | M002/S04 | M002/S05 | mapped |
 | R034 | differentiator | active | M002/S04 | M002/S05 | mapped |
 | R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
@@ -387,7 +387,7 @@ Guidelines:
 
 ## Coverage Summary
 
-- Active requirements: 10
-- Mapped to slices: 10
-- Validated: 5
+- Active requirements: 8
+- Mapped to slices: 8
+- Validated: 7
 - Unmapped active requirements: 0
