@@ -185,14 +185,14 @@ Guidelines:
 
 ### R038 — The intake to moderation to publication loop is proven once end-to-end against live Supabase
 - Class: launchability
-- Status: validated
+- Status: active
 - Description: One real intake can be submitted, reviewed, moderated, published, and then observed on the public actor pages through the live Supabase-backed loop.
 - Why it matters: Isolated query checks are not enough to kill false confidence.
 - Source: user
 - Primary owning slice: M002/S05
-- Supporting slices: M002/S01, M002/S02, M002/S03, M002/S04
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/end-to-end-publication-proof.spec.ts --include src/app/intake/intake-flow.spec.ts --include src/app/features/dashboard/reviewer-workflow.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes assembled success-path and blocked no-fallback contract coverage), `pnpm --dir front-end run verify:end-to-end-live-supabase` (2026-03-18, runs the canonical assembled-proof harness, writes artifact output, and truthfully blocks with explicit prerequisites in the current environment instead of false success), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: The canonical harness is ready to execute the real browser walkthrough when Supabase/runtime/reviewer-session prerequisites are configured.
+- Supporting slices: M002/S01, M002/S02, M002/S03, M002/S04, M002/S06
+- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/end-to-end-publication-proof.spec.ts --include src/app/intake/intake-flow.spec.ts --include src/app/features/dashboard/reviewer-workflow.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes assembled success-path and blocked no-fallback contract coverage), `pnpm --dir front-end run verify:end-to-end-live-supabase` (2026-03-18, latest canonical run writes blocked artifact set under `front-end/.artifacts/verify-end-to-end-live-supabase/2026-03-18T20-45-06-167Z/` and still fails during reviewer credential bootstrap before `/dashboard` queue visibility), and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Notes: R038 is still unproven in the live browser because the `/auth/sign-in` runtime currently leaves the email field unusable in browser automation: typed text does not stick in `input[formcontrolname="email"]`, keystrokes spill into the password field, no auth network request is emitted, and the canonical harness remains blocked at reviewer sign-in. Inspect `front-end/.artifacts/verify-end-to-end-live-supabase/2026-03-18T20-45-06-167Z/summary.json` and `timeline.log` first.
 
 ## Validated
 

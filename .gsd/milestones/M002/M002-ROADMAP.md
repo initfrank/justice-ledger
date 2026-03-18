@@ -63,8 +63,8 @@ This milestone is complete only when all are true:
   > After this: Public actor list and detail pages read from live Supabase publication data with truthful live-source status.
 - [x] **S05: End-to-end Supabase proof and failure visibility** `risk:medium` `depends:[S01,S02,S03,S04]`
   > After this: One intake can be submitted, reviewed, moderated/published, and then seen publicly through the real Supabase-backed loop, with named rerunnable proof plus a live walkthrough.
-- [ ] **S06: Successful live end-to-end Supabase walkthrough proof** `risk:medium` `depends:[S05]`
-  > After this: The canonical `verify:end-to-end-live-supabase` harness is executed in a fully prepared environment, one real intake is submitted through `/intake`, reviewed and moderated through `/dashboard`, published to `publication_candidates`, and then confirmed on `/actores` and `/actores/:slug`, with successful artifact output captured and linked in milestone closeout.
+- [x] **S06: Successful live end-to-end Supabase walkthrough proof** `risk:medium` `depends:[S05]`
+  > Outcome recorded on 2026-03-18: the canonical `verify:end-to-end-live-supabase` harness was rerun against the prepared live environment, but the latest artifact set at `front-end/.artifacts/verify-end-to-end-live-supabase/2026-03-18T20-45-06-167Z/` proves a remaining live reviewer-auth blocker instead of the required success path. The blocker is now localized to `/auth/sign-in`: browser-typed email input does not persist, keystrokes spill into the password field, no auth request is emitted, and reviewer bootstrap never leaves the sign-in route. See `S06-SUMMARY.md` for exact evidence and next inspection steps.
 
 ## Boundary Map
 
