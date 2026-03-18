@@ -51,6 +51,14 @@ I also updated the task and slice plan artifacts to record the exact file paths 
   - `front-end/scripts/verify-intake-live-supabase.mjs`
 - Ran `cd front-end && node scripts/verify-intake-live-supabase.mjs` and observed the expected fail-fast placeholder diagnostic when `SUPABASE_URL` / `SUPABASE_ANON_KEY` are absent. That confirms the reserved live verification entrypoint is present and surfaces config failure explicitly.
 
+## Verification Evidence
+
+| # | Command | Exit Code | Verdict | Duration |
+|---|---------|-----------|---------|----------|
+| 1 | `find front-end/src/app -maxdepth 5 -type f | sort | sed -n '1,200p'` | 0 | ✅ pass | ~1s |
+| 2 | `test -f front-end/src/app/intake/data-access/intake.service.ts && test -f front-end/src/app/core/services/supabase.service.ts && test -f front-end/src/app/intake/features/intake-page/intake-page.component.ts && test -f front-end/src/app/intake/data-access/intake.service.spec.ts && test -f front-end/src/app/intake/intake-flow.spec.ts && test -f front-end/scripts/verify-intake-live-supabase.mjs` | 0 | ✅ pass | ~1s |
+| 3 | `cd front-end && node scripts/verify-intake-live-supabase.mjs` | 1 | ✅ expected fail-fast | ~1s |
+
 ## Diagnostics
 
 - Inspect slice command names in `front-end/package.json`.

@@ -10,7 +10,7 @@ Safe, structured preservation of abuse reports that can become bounded public ac
 
 ## Current State
 
-M001 established the baseline Witness Ledger product loop in the real Angular app: Spanish-first anonymous intake with private `JL-...` token issuance, separated confidential contact/evidence companion data, a restricted reviewer moderation workflow under `/dashboard`, and bounded public actor records under `/actores` derived from publication candidates. The next milestone is now narrowed sharply: M002 is not a broad trust-and-safety expansion, but a live Supabase truthfulness milestone focused on making intake writes, reviewer reads/writes, and public publication reads happen against the real Supabase project without silent production-path demo fallback.
+M001 established the baseline Witness Ledger product loop in the real Angular app: Spanish-first anonymous intake with private `JL-...` token issuance, separated confidential contact/evidence companion data, a restricted reviewer moderation workflow under `/dashboard`, and bounded public actor records under `/actores` derived from publication candidates. M002 is now underway as a live Supabase truthfulness milestone. S01 is complete: the intake path now treats live Supabase writes as the source of truth, disables silent demo/local fallback on the main submission path, exposes blocking-phase/operator diagnostics, and ships named verification entrypoints for intake live-write proof. Remaining M002 work is reviewer live reads/writes, public live publication reads, and the end-to-end live loop proof.
 
 ## Architecture / Key Patterns
 

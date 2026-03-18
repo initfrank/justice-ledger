@@ -57,6 +57,14 @@ Expected follow-up / not yet passable in T02:
 
 I did not run the browser walkthrough because this task plan centered on the service contract and the slice’s live browser proof remains tied to T03/live env wiring.
 
+## Verification Evidence
+
+| # | Command | Exit Code | Verdict | Duration |
+|---|---------|-----------|---------|----------|
+| 1 | `cd front-end && pnpm run test:intake-live-write` | 0 | ✅ pass | ~3s |
+| 2 | `cd front-end && pnpm run build` | 0 | ✅ pass | ~3s |
+| 3 | `cd front-end && pnpm run verify:intake-live-supabase` | 1 | ✅ expected pre-T03 placeholder fail | ~1s |
+
 ## Diagnostics
 
 Future agents can inspect:

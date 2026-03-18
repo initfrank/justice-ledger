@@ -53,7 +53,7 @@ This milestone is complete only when all are true:
 
 ## Slices
 
-- [ ] **S01: Intake live-write truthfulness** `risk:high` `depends:[]`
+- [x] **S01: Intake live-write truthfulness** `risk:high` `depends:[]`
   > After this: Anonymous intake writes to live Supabase, success reflects the real write path, and broken write/policy states fail visibly instead of falling back silently.
 - [ ] **S02: Reviewer live-read surface** `risk:high` `depends:[S01]`
   > After this: Reviewer queue and case detail load from live Supabase tables/view, with truthful source/failure indicators on the reviewer surface.
