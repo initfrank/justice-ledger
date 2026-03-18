@@ -24,6 +24,7 @@
 - `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts`
 - `front-end/src/app/features/dashboard/reviewer-workflow.spec.ts`
 - Confirm service and routed assertions cover successful live moderation/publication writes, explicit blocked live-write telemetry, no-fallback reviewer copy, and fresh reload visibility of persisted moderation/publication state.
+- Confirm at least one reviewer verification asserts inspectable failure diagnostics, including the failing write/readback phase and structured no-fallback blocked-write state.
 
 ## Observability / Diagnostics
 
@@ -40,7 +41,7 @@
 
 ## Tasks
 
-- [ ] **T01: Harden the reviewer live-write contract and persistence diagnostics** `est:1.5h`
+- [x] **T01: Harden the reviewer live-write contract and persistence diagnostics** `est:1.5h`
   - Why: S03 depends on the service/model seam becoming authoritative for moderation/publication writes before the UI can truthfully report save outcomes or reload-stable state.
   - Files: `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.ts`, `front-end/src/app/features/dashboard/models/reviewer-moderation.model.ts`, `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts`, `front-end/package.json`
   - Do: Extend reviewer telemetry/result types with explicit live-write phases/statuses and last-action details; refactor `updateModerationStatus()` and `savePublicationCandidate()` so the main reviewer path refuses silent demo/local fallback, attributes write/readback failures across `reviewer_moderation_records` and `publication_candidates`, preserves the S04-facing publication row shape, and updates service tests for successful live writes, blocked dependency failures, partial write failure visibility, and post-write reload reading persisted moderation/publication state back through the live-read seam; keep `pnpm --dir front-end run test:reviewer-moderation` as the named fast gate.
