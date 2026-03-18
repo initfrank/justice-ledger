@@ -14,148 +14,137 @@ Guidelines:
 
 ## Active
 
-### R001 — Anonymous report intake without public account creation
+### R027 — Anonymous intake writes persist to live Supabase
 - Class: primary-user-loop
 - Status: active
-- Description: A person can submit a report about harmful conduct without creating a normal public account.
-- Why it matters: The product fails its core safety and accessibility goal if reporting depends on ordinary account creation.
+- Description: A person can submit a report and the intake write lands in the live Supabase project.
+- Why it matters: The intake loop is not trustworthy if the main write path only appears to work.
 - Source: user
-- Primary owning slice: M001/S01
-- Supporting slices: none
+- Primary owning slice: M002/S01
+- Supporting slices: M002/S05
 - Validation: mapped
-- Notes: Reporter anonymity here means no normal public account is required.
+- Notes: Covers the real intake write path, not a demo-storage fallback.
 
-### R002 — Reporter can submit structured incident details and narrative
-- Class: core-capability
-- Status: active
-- Description: A report captures structured incident fields plus a freeform narrative describing what happened.
-- Why it matters: Review, later pattern analysis, and bounded public summaries all depend on structured intake rather than unshaped text alone.
-- Source: user
-- Primary owning slice: M001/S01
-- Supporting slices: M001/S03
-- Validation: mapped
-- Notes: Intake should remain calm, serious, and Spanish-first.
-
-### R003 — Reporter can attach evidence to a report
-- Class: core-capability
-- Status: active
-- Description: A report can include supporting evidence such as files or other submitted materials.
-- Why it matters: Evidence strengthens review quality and supports later accountability workflows.
-- Source: user
-- Primary owning slice: M001/S02
-- Supporting slices: M001/S03
-- Validation: mapped
-- Notes: Evidence handling in M001 proves the intake path; deeper integrity hardening is later.
-
-### R004 — Reporter receives a private case token for later follow-up
-- Class: continuity
-- Status: active
-- Description: After submitting a report, the reporter receives a private token they can use to return later.
-- Why it matters: Reporters may need to add context or evidence without tying themselves to a normal account.
-- Source: user
-- Primary owning slice: M001/S01
-- Supporting slices: M001/S02
-- Validation: mapped
-- Notes: M001 uses token-only recovery.
-
-### R005 — Reporter may optionally provide a confidential communication line to aid corroboration
-- Class: core-capability
-- Status: active
-- Description: A reporter may optionally provide contact information such as email or phone to help moderators corroborate the claim.
-- Why it matters: Optional contact can speed review without turning contact collection into a hard requirement.
-- Source: user
-- Primary owning slice: M001/S02
-- Supporting slices: M001/S03
-- Validation: mapped
-- Notes: Contact is optional and should not leak into the public record path.
-
-### R008 — Public actor records show bounded identifying context and accusation summaries
-- Class: differentiator
-- Status: active
-- Description: A public visitor can see an approved actor record showing the actor's name, municipality or city context, and what they are accused of.
-- Why it matters: The user wants public accountability records, not an internal-only archive.
-- Source: user
-- Primary owning slice: M001/S04
-- Supporting slices: M001/S05
-- Validation: mapped
-- Notes: Public detail is bounded rather than a raw dump of submission content.
-
-### R009 — Public actor records display explicit verification or status labels
+### R028 — Intake submission returns truthful success or failure based on the live write path
 - Class: failure-visibility
 - Status: active
-- Description: Every public actor record clearly shows the current status of the case or allegations.
-- Why it matters: The product must separate allegation, review, corroboration, and stronger forms of confirmation.
+- Description: Intake success is only shown when the live Supabase-backed submission path succeeds, and failures reflect the real blocking condition.
+- Why it matters: False success is worse than visible failure in this product.
 - Source: user
-- Primary owning slice: M001/S04
-- Supporting slices: M001/S03, M001/S05
+- Primary owning slice: M002/S01
+- Supporting slices: M002/S05
 - Validation: mapped
-- Notes: Labels must be visually prominent.
+- Notes: Includes policy/readback/config failure handling.
 
-### R010 — Repeat accusations against the same actor can be accumulated into a structured public rollup
+### R029 — Reviewer queue reads live Supabase report data
 - Class: core-capability
 - Status: active
-- Description: If the same actor is accused more than once, the public record can show a structured list or rollup of accusations along with status tags.
-- Why it matters: The product value includes surfacing repeated patterns rather than isolated single entries.
+- Description: Reviewer queue data comes from live Supabase-backed report records rather than demo/local data.
+- Why it matters: Review cannot be trusted if the queue surface is detached from the real database.
 - Source: user
-- Primary owning slice: M001/S04
-- Supporting slices: M001/S03, M001/S05
+- Primary owning slice: M002/S02
+- Supporting slices: M002/S05
 - Validation: mapped
-- Notes: Advanced clustering can come later; M001 needs the visible rollup behavior.
+- Notes: Includes explicit source/failure truth on the reviewer surface.
 
-### R011 — Public records hard-ban exact addresses, phone numbers, family details, reporter clues, and witness identity
-- Class: compliance/security
+### R030 — Reviewer case detail reads live Supabase report, companion, moderation, and publication-candidate data
+- Class: core-capability
 - Status: active
-- Description: Certain sensitive details must never appear in the public-facing record.
-- Why it matters: The public product must not become a doxxing or retaliation tool.
+- Description: Reviewer case detail loads the live case record shape from Supabase-backed sources used by the real moderation loop.
+- Why it matters: Queue-only proof is not enough; reviewers need truthful detail data to work cases.
 - Source: user
-- Primary owning slice: M001/S04
-- Supporting slices: M001/S02, M001/S03
+- Primary owning slice: M002/S02
+- Supporting slices: M002/S03, M002/S05
 - Validation: mapped
-- Notes: These redaction boundaries are non-negotiable in M001.
+- Notes: Includes `intake_report_companions` and current moderation/publication joins.
 
-### R012 — Contact information, when provided, is compartmentalized from routine public or admin exposure
-- Class: compliance/security
+### R031 — Reviewer moderation state changes persist to live Supabase
+- Class: core-capability
 - Status: active
-- Description: Optional contact information is treated as sensitive and kept separate from normal public display and broad operator exposure.
-- Why it matters: Optional contact should accelerate corroboration without broadening exposure risk.
-- Source: inferred
-- Primary owning slice: M001/S02
-- Supporting slices: M001/S03
-- Validation: mapped
-- Notes: The exact internal visibility model may evolve in later milestones.
-
-### R013 — Spanish-first public and reporter-facing experience
-- Class: quality-attribute
-- Status: active
-- Description: The primary public and reporter-facing experience is designed in Spanish first.
-- Why it matters: The project is focused on Cuba and should meet users in their primary language.
+- Description: Reviewer status changes are written to the live Supabase moderation record path and remain visible after reload.
+- Why it matters: The reviewer loop is only half real if reads work but moderation persistence does not.
 - Source: user
-- Primary owning slice: M001/S01
-- Supporting slices: M001/S04
+- Primary owning slice: M002/S03
+- Supporting slices: M002/S05
 - Validation: mapped
-- Notes: English support is later.
+- Notes: Covers `reviewer_moderation_records` persistence.
 
-### R015 — The system preserves a durable record suitable for later accountability workflows
+### R032 — Reviewer publication candidate writes persist to live Supabase
+- Class: core-capability
+- Status: active
+- Description: Reviewer publication-candidate edits are written to live Supabase and feed the public publication surface.
+- Why it matters: Public actor records are not trustworthy unless the reviewer publication seam is real.
+- Source: user
+- Primary owning slice: M002/S03
+- Supporting slices: M002/S04, M002/S05
+- Validation: mapped
+- Notes: Covers `publication_candidates` persistence.
+
+### R033 — Public actor list reads from live Supabase publication data
+- Class: differentiator
+- Status: active
+- Description: The public actor list is populated from the live Supabase publication path.
+- Why it matters: Discovery pages should not present demo data as real publication state.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S05
+- Validation: mapped
+- Notes: Preserves bounded public behavior while making the source truthful.
+
+### R034 — Public actor detail reads from live Supabase publication data
+- Class: differentiator
+- Status: active
+- Description: Public actor detail pages load from live Supabase publication data.
+- Why it matters: Detail pages are a core public proof surface for publication correctness.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S05
+- Validation: mapped
+- Notes: Applies to `/actores/:slug`.
+
+### R035 — Production-path demo fallback is disabled for intake, reviewer, and public record flows
+- Class: constraint
+- Status: active
+- Description: The main product loop does not silently switch to demo/local data when the live Supabase path is expected.
+- Why it matters: Silent fallback creates false confidence and invalidates verification.
+- Source: user
+- Primary owning slice: M002/S01
+- Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
+- Validation: mapped
+- Notes: Local-only testing accommodations can be handled separately, but not on the real product loop.
+
+### R036 — Relevant surfaces expose truthful source or status indicators for live Supabase paths
+- Class: operability
+- Status: active
+- Description: Intake, reviewer, and public record surfaces expose whether they are using live Supabase data or are in an explicit failure state.
+- Why it matters: Operators need to tell quickly whether the page is truthful about its data source.
+- Source: user
+- Primary owning slice: M002/S04
+- Supporting slices: M002/S01, M002/S02, M002/S03
+- Validation: mapped
+- Notes: Signals should stay operator-meaningful without making public UX noisy.
+
+### R037 — Live-path failures are explicit and actionable for operators
+- Class: failure-visibility
+- Status: active
+- Description: When the live Supabase path fails because of policy, config, schema drift, or similar issues, the product exposes a clear, actionable failure state for operators.
+- Why it matters: The milestone is about truthfulness, not just plumbing.
+- Source: user
+- Primary owning slice: M002/S01
+- Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
+- Validation: mapped
+- Notes: Reporter/public messaging can stay more generic while operators get more actionable diagnostics.
+
+### R038 — The intake to moderation to publication loop is proven once end-to-end against live Supabase
 - Class: launchability
 - Status: active
-- Description: The system stores moderated records in a way that can support future accountability, journalism, NGO, or legal workflows.
-- Why it matters: The long-term value is durable record-keeping, not ephemeral intake.
+- Description: One real intake can be submitted, reviewed, moderated, published, and then observed on the public actor pages through the live Supabase-backed loop.
+- Why it matters: Isolated query checks are not enough to kill false confidence.
 - Source: user
-- Primary owning slice: M001/S05
-- Supporting slices: M001/S02, M001/S03, M001/S04
-- Validation: bounded evidence only — S06 task summaries report `cd front-end && pnpm run test:end-to-end-publication-proof`, and T03 re-ran `cd front-end && pnpm run test:reviewer-moderation` plus `cd front-end && pnpm run build`, but did not freshly re-run the durable-record chain end-to-end.
-- Notes: Keep active until the assembled intake → moderation → bounded publication record flow is rerun and cited directly in current closeout evidence.
-
-### R016 — The first milestone proves end-to-end flow from anonymous intake to approved public actor record
-- Class: launchability
-- Status: active
-- Description: M001 must prove the complete flow from report submission through moderation to public display of a bounded actor record.
-- Why it matters: The milestone should verify the assembled product shape, not just isolated pieces.
-- Source: inferred
-- Primary owning slice: M001/S05
-- Supporting slices: M001/S01, M001/S02, M001/S03, M001/S04
-- Validation: not yet revalidated in current closeout — T03 confirmed the repaired reviewer workflow gate and anonymous restricted-route behavior, but did not freshly rerun the full anonymous-intake-to-public-record path.
-- Notes: Do not treat M001 as fully sealed on this requirement until a current integrated rerun is captured and cited.
+- Primary owning slice: M002/S05
+- Supporting slices: M002/S01, M002/S02, M002/S03, M002/S04
+- Validation: mapped
+- Notes: Proof should include named rerunnable commands/tests plus one live browser walkthrough.
 
 ## Validated
 
@@ -271,6 +260,39 @@ Guidelines:
 - Validation: unmapped
 - Notes: Later milestone.
 
+### R039 — Broader trust and safety redesign beyond live-path truthfulness
+- Class: quality-attribute
+- Status: deferred
+- Description: Broader trust/safety redesign work happens after the live Supabase path is made truthful.
+- Why it matters: This prevents M002 from expanding into a different milestone under the same label.
+- Source: user
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: unmapped
+- Notes: Explicitly deferred to keep M002 focused.
+
+### R040 — Backend or platform rewrite beyond the current Angular and Supabase app shape
+- Class: constraint
+- Status: deferred
+- Description: Replatforming work is deferred; M002 should preserve the current app structure and make it truthful.
+- Why it matters: Rewrites would blur whether the actual problem was live-path correctness or architecture churn.
+- Source: user
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: unmapped
+- Notes: Explicitly deferred.
+
+### R041 — Schema expansion beyond what is needed to make current live reads and writes truthful
+- Class: constraint
+- Status: deferred
+- Description: Schema changes should stay limited to what is required for the existing live loop to work truthfully.
+- Why it matters: Unbounded schema expansion would turn an integration milestone into a data-model redesign.
+- Source: user
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: unmapped
+- Notes: Explicitly deferred.
+
 ## Out of Scope
 
 ### R024 — Public comments, social features, or visible contributor identity
@@ -306,26 +328,35 @@ Guidelines:
 - Validation: n/a
 - Notes: Admin/reviewer auth remains in scope.
 
+### R042 — Silent production fallback to demo or local data on the main loop
+- Class: anti-feature
+- Status: out-of-scope
+- Description: The main intake, reviewer, and public record loop must not silently keep working on demo/local data when the live Supabase path is expected.
+- Why it matters: This behavior directly creates false confidence and breaks milestone intent.
+- Source: user
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: n/a
+- Notes: Explicitly banned for M002.
+
+### R043 — Calling M002 complete based only on isolated query checks without assembled live proof
+- Class: anti-feature
+- Status: out-of-scope
+- Description: The milestone cannot be declared done using only piecemeal query validation without one assembled live intake → moderation → publication proof.
+- Why it matters: The user explicitly wants false confidence eliminated, which requires assembled proof.
+- Source: inferred
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: n/a
+- Notes: Proof must include a real integrated path.
+
 ## Traceability
 
 | ID | Class | Status | Primary owner | Supporting | Proof |
 |---|---|---|---|---|---|
-| R001 | primary-user-loop | active | M001/S01 | none | mapped |
-| R002 | core-capability | active | M001/S01 | M001/S03 | mapped |
-| R003 | core-capability | active | M001/S02 | M001/S03 | mapped |
-| R004 | continuity | active | M001/S01 | M001/S02 | mapped |
-| R005 | core-capability | active | M001/S02 | M001/S03 | mapped |
 | R006 | operability | validated | M001/S03 | none | rerun evidence |
 | R007 | core-capability | validated | M001/S03 | M001/S05 | rerun evidence |
-| R008 | differentiator | active | M001/S04 | M001/S05 | mapped |
-| R009 | failure-visibility | active | M001/S04 | M001/S03, M001/S05 | mapped |
-| R010 | core-capability | active | M001/S04 | M001/S03, M001/S05 | mapped |
-| R011 | compliance/security | active | M001/S04 | M001/S02, M001/S03 | mapped |
-| R012 | compliance/security | active | M001/S02 | M001/S03 | mapped |
-| R013 | quality-attribute | active | M001/S01 | M001/S04 | mapped |
 | R014 | failure-visibility | validated | M001/S03 | M001/S04, M001/S05 | rerun evidence |
-| R015 | launchability | active | M001/S05 | M001/S02, M001/S03, M001/S04 | bounded evidence only |
-| R016 | launchability | active | M001/S05 | M001/S01, M001/S02, M001/S03, M001/S04 | not yet revalidated in current closeout |
 | R017 | core-capability | deferred | none | none | unmapped |
 | R018 | integration | deferred | none | none | unmapped |
 | R019 | integration | deferred | none | none | unmapped |
@@ -336,10 +367,27 @@ Guidelines:
 | R024 | anti-feature | out-of-scope | none | none | n/a |
 | R025 | anti-feature | out-of-scope | none | none | n/a |
 | R026 | constraint | out-of-scope | none | none | n/a |
+| R027 | primary-user-loop | active | M002/S01 | M002/S05 | mapped |
+| R028 | failure-visibility | active | M002/S01 | M002/S05 | mapped |
+| R029 | core-capability | active | M002/S02 | M002/S05 | mapped |
+| R030 | core-capability | active | M002/S02 | M002/S03, M002/S05 | mapped |
+| R031 | core-capability | active | M002/S03 | M002/S05 | mapped |
+| R032 | core-capability | active | M002/S03 | M002/S04, M002/S05 | mapped |
+| R033 | differentiator | active | M002/S04 | M002/S05 | mapped |
+| R034 | differentiator | active | M002/S04 | M002/S05 | mapped |
+| R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
+| R036 | operability | active | M002/S04 | M002/S01, M002/S02, M002/S03 | mapped |
+| R037 | failure-visibility | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
+| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04 | mapped |
+| R039 | quality-attribute | deferred | none | none | unmapped |
+| R040 | constraint | deferred | none | none | unmapped |
+| R041 | constraint | deferred | none | none | unmapped |
+| R042 | anti-feature | out-of-scope | none | none | n/a |
+| R043 | anti-feature | out-of-scope | none | none | n/a |
 
 ## Coverage Summary
 
-- Active requirements: 13
-- Mapped to slices: 16
+- Active requirements: 12
+- Mapped to slices: 12
 - Validated: 3
 - Unmapped active requirements: 0

@@ -10,11 +10,11 @@ Safe, structured preservation of abuse reports that can become bounded public ac
 
 ## Current State
 
-M001 has established the baseline Witness Ledger product loop in the real Angular app. The repository now contains a Spanish-first anonymous intake route with private `JL-...` token issuance, separated confidential contact/evidence companion records, a restricted reviewer moderation workflow under `/dashboard`, and bounded public actor records under `/actores` derived only from publication candidates. Current closeout evidence freshly re-verifies the reviewer routed regression gate, anonymous reviewer-route protection, and production build, while the strongest end-to-end milestone proof still partly relies on earlier slice evidence rather than a fresh closeout rerun.
+M001 established the baseline Witness Ledger product loop in the real Angular app: Spanish-first anonymous intake with private `JL-...` token issuance, separated confidential contact/evidence companion data, a restricted reviewer moderation workflow under `/dashboard`, and bounded public actor records under `/actores` derived from publication candidates. The next milestone is now narrowed sharply: M002 is not a broad trust-and-safety expansion, but a live Supabase truthfulness milestone focused on making intake writes, reviewer reads/writes, and public publication reads happen against the real Supabase project without silent production-path demo fallback.
 
 ## Architecture / Key Patterns
 
-Current code uses Angular standalone components and routes, with a Supabase-backed auth service and guard-protected dashboard routes. The planned product shape separates anonymous intake from authenticated reviewer/admin access. Supabase/Postgres is the intended data platform for restricted operational access. Public-facing actor records should be derived from moderated, bounded data rather than exposing raw report detail. Spanish-first public and reporter-facing surfaces are part of the baseline direction.
+Current code uses Angular standalone components and routes, a Supabase-backed auth service, guard-protected dashboard routes, and service-layer data access seams for intake, reviewer moderation, and public actor records. Supabase/Postgres remains the intended operational data platform. The product shape still separates anonymous intake from authenticated reviewer/admin access and keeps public records bounded to publication-candidate-derived data. M002 will preserve that shape while making the live database path explicit, truthful, and rerunnable.
 
 ## Capability Contract
 
@@ -23,7 +23,7 @@ See `.gsd/REQUIREMENTS.md` for the explicit capability contract, requirement sta
 ## Milestone Sequence
 
 - [x] M001: Safe intake and controlled review baseline — Anonymous intake, restricted reviewer moderation, and bounded public actor records are assembled in the real app, with milestone closeout noting that the freshest reviewer/build proof is current while the strongest end-to-end seal still partly depends on prior slice reruns.
-- [ ] M002: Trust, safety, and evidence hardening — Stronger redaction, evidence integrity, auditability, and operational safeguards are made real.
+- [ ] M002: Live Supabase truthfulness and verification — The existing intake, reviewer, and public record loop is made truly live-backed, with explicit source/failure visibility and no silent production-path demo fallback.
 - [ ] M003: Pattern analysis and structured linking — Duplicate detection, clustering, and reviewer-side pattern analysis surface repeat abuse more effectively.
 - [ ] M004: External collaboration and controlled publishing — Partner workflows, structured exports, and broader controlled visibility are added.
 - [ ] M005: Resilience, governance, and launch hardening — Hosting, governance, recovery, and production-readiness are hardened for hostile conditions.
