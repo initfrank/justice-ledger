@@ -53,7 +53,7 @@
   - Do: Thread the richer write telemetry through case-detail save/reload flows without inventing a parallel status surface; update the existing observability card and save feedback copy so moderation/publication actions show live source, fallback-disabled state, completed phases, blocking phase, last action, and no-fallback blocked-write wording; refresh routed reviewer workflow tests so save-moderation/save-publication actions assert truthful live-write indicators and that a revisit/reload still shows the persisted moderation/publication data.
   - Verify: `pnpm --dir front-end run test:reviewer-moderation`
   - Done when: case detail visibly reports live write success/failure using service telemetry, routed tests fail if optimistic/demo-only save behavior returns, and reviewer-visible persisted state remains after reload/navigation.
-- [ ] **T03: Close the slice with build-safe reviewer persistence proof** `est:45m`
+- [x] **T03: Close the slice with build-safe reviewer persistence proof** `est:45m`
   - Why: S03 must end with a rerunnable proof surface showing the live reviewer write contract, UI observability, and reload persistence all compose cleanly in the application build.
   - Files: `front-end/package.json`, `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts`, `front-end/src/app/features/dashboard/reviewer-workflow.spec.ts`
   - Do: Reconfirm the named reviewer verification script remains the authoritative fast gate, run the full slice verification commands, and tighten only reviewer-persistence regressions exposed by the integrated pass without broadening scope beyond moderation/publication write truthfulness.
