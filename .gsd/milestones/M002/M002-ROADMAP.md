@@ -59,7 +59,7 @@ This milestone is complete only when all are true:
   > After this: Reviewer queue and case detail load from live Supabase tables/view, with truthful source/failure indicators on the reviewer surface.
 - [x] **S03: Reviewer persistence to live moderation data** `risk:high` `depends:[S02]`
   > After this: Reviewer status changes and publication candidate updates persist to live Supabase and are visible after reload.
-- [ ] **S04: Public live-read publication surface** `risk:medium` `depends:[S03]`
+- [x] **S04: Public live-read publication surface** `risk:medium` `depends:[S03]`
   > After this: Public actor list and detail pages read from live Supabase publication data with truthful live-source status.
 - [ ] **S05: End-to-end Supabase proof and failure visibility** `risk:medium` `depends:[S01,S02,S03,S04]`
   > After this: One intake can be submitted, reviewed, moderated/published, and then seen publicly through the real Supabase-backed loop, with named rerunnable proof plus a live walkthrough.
