@@ -23,6 +23,7 @@
 - `pnpm --dir front-end run build`
 - `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts`
 - `front-end/src/app/features/dashboard/reviewer-workflow.spec.ts`
+- Confirm reviewer failure-path assertions cover explicit blocked live reads, including source/fallback-disabled/blocking-phase telemetry and redacted operator diagnostics.
 
 ## Observability / Diagnostics
 
@@ -39,7 +40,7 @@
 
 ## Tasks
 
-- [ ] **T01: Harden the reviewer live-read contract and service diagnostics** `est:1.5h`
+- [x] **T01: Harden the reviewer live-read contract and service diagnostics** `est:1.5h`
   - Why: S02 depends on the service/model seam becoming authoritative before UI or routed tests can truthfully report reviewer live-read state.
   - Files: `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.ts`, `front-end/src/app/features/dashboard/models/reviewer-moderation.model.ts`, `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts`, `front-end/package.json`
   - Do: Extend reviewer telemetry/result types to mirror the S01 truthfulness pattern for reads; refactor `loadQueue()` and `loadCase()` so the main reviewer path refuses silent demo/local fallback when live Supabase is expected; preserve per-dependency attribution across `intake_reports`, `intake_report_companions`, `reviewer_moderation_records`, and `publication_candidates`; add service tests for live-read success, missing-config no-fallback failure, and blocked dependency phases; add or refresh a named reviewer verification command in `front-end/package.json` if the existing `test:reviewer-moderation` script does not already serve as the slice-owned gate.
