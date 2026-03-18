@@ -39,3 +39,9 @@ Finish S02 by proving the reviewer live-read contract and UI compose cleanly und
 
 - `front-end/package.json` — finalized reviewer verification command wiring if any closeout cleanup was needed.
 - `front-end/src/app/features/dashboard/data-access/reviewer-moderation.service.spec.ts` and/or `front-end/src/app/features/dashboard/reviewer-workflow.spec.ts` — only minimal closeout adjustments required to keep the integrated gate green.
+
+## Observability Impact
+
+- Runtime signals remain centered on `ReviewerModerationService.telemetry()`, and this closeout task proves those signals survive the real reviewer verification/build gates without regressing source, fallback-disabled, completed-phases, blocking-phase, selected-case, publication-readiness, or operator diagnostic metadata.
+- Future agents inspect this task through the named `pnpm --dir front-end run test:reviewer-moderation` gate, `pnpm --dir front-end run build`, and the reviewer service/routed specs that explicitly assert both successful live reads and blocked-live-read telemetry.
+- The visible failure state that must remain true after this task is an explicit blocked reviewer live read showing the failing dependency phase plus redacted operator diagnostics, never an implied demo/local success path.
