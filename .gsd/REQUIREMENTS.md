@@ -44,8 +44,8 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S01
 - Supporting slices: M002/S02, M002/S03, M002/S04, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes no-fallback public proof on service + routes), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked public/read proof without demo-storage fallback), `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes upstream reviewer no-fallback regression gate), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Local-only testing accommodations can be handled separately, but not on the real product loop. Kept active at milestone closeout because the assembled live walkthrough still failed before the full product loop could be witnessed successfully.
+- Validation: mapped
+- Notes: No-fallback behavior is already re-proven in slice-level tests and remains an active contract until the assembled live walkthrough closes successfully.
 
 ### R037 — Live-path failures are explicit and actionable for operators
 - Class: failure-visibility
@@ -66,8 +66,74 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S05
 - Supporting slices: M002/S01, M002/S02, M002/S03, M002/S04, M002/S06
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/end-to-end-publication-proof.spec.ts --include src/app/intake/intake-flow.spec.ts --include src/app/features/dashboard/reviewer-workflow.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes assembled success-path and blocked no-fallback contract coverage), `pnpm --dir front-end run verify:end-to-end-live-supabase` (2026-03-18, latest canonical run writes blocked artifact set under `front-end/.artifacts/verify-end-to-end-live-supabase/2026-03-18T20-45-06-167Z/` and still fails during reviewer credential bootstrap before `/dashboard` queue visibility), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: R038 is still unproven in the live browser because the `/auth/sign-in` runtime currently leaves the email field unusable in browser automation: typed text does not stick in `input[formcontrolname="email"]`, keystrokes spill into the password field, no auth network request is emitted, and the canonical harness remains blocked at reviewer sign-in. Inspect `front-end/.artifacts/verify-end-to-end-live-supabase/2026-03-18T20-45-06-167Z/summary.json` and `timeline.log` first.
+- Validation: mapped
+- Notes: Still blocked by the `/auth/sign-in` reviewer bootstrap defect documented in the latest canonical artifact set.
+
+### R044 — The app has a coherent whole-product visual system
+- Class: core-capability
+- Status: active
+- Description: Public, intake, auth, and reviewer surfaces share a sober, modern, non-futuristic visual language instead of feeling like separate styling islands.
+- Why it matters: The product’s trustworthiness depends on visual coherence across its core flows.
+- Source: user
+- Primary owning slice: M003/S01
+- Supporting slices: M003/S02, M003/S03, M003/S04, M003/S05
+- Validation: mapped
+- Notes: This is a whole-app requirement, not a single-page facelift.
+
+### R045 — UI/UX design changes use reusable patterns rather than one-off repainting
+- Class: quality-attribute
+- Status: active
+- Description: The redesign introduces shared tokens, component treatments, and layout conventions that later milestones can inherit cleanly.
+- Why it matters: A page-by-page repaint would not hold up as the product grows.
+- Source: user
+- Primary owning slice: M003/S01
+- Supporting slices: M003/S05
+- Validation: mapped
+- Notes: Use `ui-ux-pro-max` as the default skill for UI/UX design work.
+
+### R046 — Public-facing routes feel sober, structured, and modern without looking futuristic
+- Class: differentiator
+- Status: active
+- Description: The landing page, archive, and public detail surfaces should feel serious, trustworthy, and readable, with stronger hierarchy and calmer presentation.
+- Why it matters: These routes shape first trust and public legibility.
+- Source: user
+- Primary owning slice: M003/S02
+- Supporting slices: M003/S05
+- Validation: mapped
+- Notes: Explicitly avoid neon, glass-heavy, sci-fi, or overly high-tech styling signals.
+
+### R047 — The intake experience is easier to read and complete
+- Class: primary-user-loop
+- Status: active
+- Description: The intake flow should present hierarchy, guidance, optional sections, and feedback in a calmer and clearer way that reduces friction without weakening safety cues.
+- Why it matters: The intake route is the main reporter-facing action and carries the most emotional and cognitive load.
+- Source: user
+- Primary owning slice: M003/S03
+- Supporting slices: M003/S05
+- Validation: mapped
+- Notes: Includes layout, typography, spacing, form treatment, and section behavior.
+
+### R048 — Reviewer auth and dashboard surfaces match the redesigned product language
+- Class: operability
+- Status: active
+- Description: Reviewer-facing routes should feel like part of the same product as the public and intake surfaces while remaining sober and work-oriented.
+- Why it matters: Internal trust and usability matter too; the redesign should not stop at the public shell.
+- Source: user
+- Primary owning slice: M003/S04
+- Supporting slices: M003/S05
+- Validation: mapped
+- Notes: Consistency should not erase the reviewer workspace’s utilitarian clarity.
+
+### R049 — M003 can be closed with substantive static verification
+- Class: launchability
+- Status: active
+- Description: The redesign milestone can close on artifact, build, and route-level substantive proof without requiring a fresh live end-to-end browser walkthrough.
+- Why it matters: The user explicitly chose a lighter proof bar for this milestone.
+- Source: user
+- Primary owning slice: M003/S05
+- Supporting slices: M003/S01, M003/S02, M003/S03, M003/S04
+- Validation: mapped
+- Notes: Static proof still needs to show real applied redesign work across the major routes.
 
 ## Validated
 
@@ -79,8 +145,8 @@ Guidelines:
 - Source: user
 - Primary owning slice: M001/S03
 - Supporting slices: none
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, passes anonymous `/dashboard` redirect + authenticated reviewer route composition) and live browser navigation of `http://localhost:4200/dashboard` redirecting to `/auth/sign-in`.
-- Notes: Current T03 evidence proves restricted route enforcement and the maintained reviewer sign-in surface; it does not freshly prove successful live credentialed sign-in in-browser.
+- Validation: validated
+- Notes: Current evidence proves restricted route enforcement and the maintained reviewer sign-in surface; it does not freshly prove successful live credentialed sign-in in-browser.
 
 ### R007 — Reviewer can review submissions, manage case state, and approve publication
 - Class: core-capability
@@ -90,7 +156,7 @@ Guidelines:
 - Source: user
 - Primary owning slice: M001/S03
 - Supporting slices: M001/S05
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17, `TOTAL: 2 SUCCESS`) covers authenticated reviewer queue access, detail routing, moderation state changes, and bounded publication approval feedback.
+- Validation: validated
 - Notes: Validated from the present routed Angular regression proof; live browser moderation was attempted in T03 but not freshly completed with credentials.
 
 ### R014 — The product keeps allegation, review, corroboration, and confirmation states clearly distinct
@@ -101,8 +167,8 @@ Guidelines:
 - Source: user
 - Primary owning slice: M001/S03
 - Supporting slices: M001/S04, M001/S05
-- Validation: rerun evidence — `cd front-end && pnpm run test:reviewer-moderation` (2026-03-17) asserts explicit reviewer workflow states and state-transition feedback in the repaired routed moderation UI.
-- Notes: T03 re-verified the internal reviewer distinction proof; public-surface state distinctions still rely on earlier slice evidence rather than a fresh browser rerun here.
+- Validation: validated
+- Notes: Public and reviewer state distinctions are already part of the product contract.
 
 ### R029 — Reviewer queue reads live Supabase report data
 - Class: core-capability
@@ -112,8 +178,8 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S02
 - Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live queue reads, blocked-live-read attribution, no silent demo/local fallback) and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Includes explicit source/failure truth on the reviewer surface and the named reviewer fast gate remains rerunnable.
+- Validation: validated
+- Notes: Includes explicit source/failure truth on the reviewer surface and a rerunnable reviewer fast gate.
 
 ### R030 — Reviewer case detail reads live Supabase report, companion, moderation, and publication-candidate data
 - Class: core-capability
@@ -123,7 +189,7 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S02
 - Supporting slices: M002/S03, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live case-detail reads, dependency-specific blocked-live-read visibility, and redacted diagnostics) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Validation: validated
 - Notes: Includes `intake_report_companions` and current moderation/publication joins.
 
 ### R031 — Reviewer moderation state changes persist to live Supabase
@@ -134,7 +200,7 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S03
 - Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live moderation writes, blocked no-fallback write telemetry, partial write visibility, and reload-visible persisted state) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Validation: validated
 - Notes: Covers `reviewer_moderation_records` persistence.
 
 ### R032 — Reviewer publication candidate writes persist to live Supabase
@@ -145,41 +211,41 @@ Guidelines:
 - Source: user
 - Primary owning slice: M002/S03
 - Supporting slices: M002/S04, M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, passes service + routed reviewer proof for live publication-candidate writes, preserved persisted row shape, blocked no-fallback write telemetry, and reload-visible reviewer state) and `pnpm --dir front-end run build` (2026-03-18, passes).
+- Validation: validated
 - Notes: Covers `publication_candidates` persistence.
 
 ### R033 — Public actor list reads from live Supabase publication data
 - Class: differentiator
 - Status: validated
-- Description: The public actor list is populated from the live Supabase publication path.
+- Description: The public event list is populated from the live Supabase publication path.
 - Why it matters: Discovery pages should not present demo data as real publication state.
 - Source: user
 - Primary owning slice: M002/S04
 - Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes live-only public list service + route proof), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes truthful blocked public-list proof in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Preserves bounded public behavior while making the source truthful.
+- Validation: validated
+- Notes: User-facing route/copy now frames this surface as `/eventos` rather than `/actores`; the underlying publication-candidate-backed data seam remains the same.
 
 ### R034 — Public actor detail reads from live Supabase publication data
 - Class: differentiator
 - Status: validated
-- Description: Public actor detail pages load from live Supabase publication data.
+- Description: Public event detail pages load from live Supabase publication data.
 - Why it matters: Detail pages are a core public proof surface for publication correctness.
 - Source: user
 - Primary owning slice: M002/S04
 - Supporting slices: M002/S05
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes bounded slug/detail proof against live-only public reads), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes blocked detail/list public truthfulness coverage in the current environment), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Applies to `/actores/:slug`.
+- Validation: validated
+- Notes: Applies to `/eventos/:slug`; current UI language treats the public surface as event-oriented even though the internal data model still uses actor-centered identifiers.
 
 ### R036 — Relevant surfaces expose truthful source or status indicators for live Supabase paths
 - Class: operability
 - Status: validated
-- Description: Intake, reviewer, and public record surfaces expose whether they are using live Supabase data or are in an explicit failure state.
-- Why it matters: Operators need to tell quickly whether the page is truthful about its data source.
+- Description: Intake, reviewer, and public record services retain truthful live-path source and failure state, while product surfaces expose only the amount of status detail intentionally chosen for the UX.
+- Why it matters: Operators need truthful state, but the main user experience should not be dominated by observability UI.
 - Source: user
 - Primary owning slice: M002/S04
 - Supporting slices: M002/S01, M002/S02, M002/S03
-- Validation: rerun evidence — `pnpm --dir front-end test --watch=false --include src/app/features/public-records/data-access/public-actor-records.service.spec.ts --include src/app/features/public-records/public-actor-records.routes.spec.ts` (2026-03-18, passes public service + route telemetry proof for source, liveReadStatus, fallbackDisabled, blockingPhase, and completedPhases), `pnpm --dir front-end test --watch=false --include src/app/features/public-records/public-actor-records.routes.spec.ts --include src/app/end-to-end-publication-proof.spec.ts` (2026-03-18, passes public observability rendering on blocked live reads in the current environment), `pnpm --dir front-end run test:reviewer-moderation` (2026-03-18, preserves upstream reviewer truth surfaces), and `pnpm --dir front-end run build` (2026-03-18, passes).
-- Notes: Signals should stay operator-meaningful without making public UX noisy.
+- Validation: validated
+- Notes: The current product direction keeps telemetry in services and failure handling but removes dedicated observability panels from primary screens.
 
 ## Deferred
 
@@ -192,7 +258,7 @@ Guidelines:
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: unmapped
-- Notes: Planned for later milestone work around analysis and linking.
+- Notes: Planned for later pattern-analysis milestone work.
 
 ### R018 — Partner organization access portal and permissioned case review
 - Class: integration
@@ -225,7 +291,7 @@ Guidelines:
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: unmapped
-- Notes: Spanish-first in M001.
+- Notes: Spanish-first remains the product baseline.
 
 ### R021 — Attributable or public participant accounts beyond admins and reviewers
 - Class: admin/support
@@ -264,18 +330,18 @@ Guidelines:
 - Class: quality-attribute
 - Status: deferred
 - Description: Broader trust/safety redesign work happens after the live Supabase path is made truthful.
-- Why it matters: This prevents M002 from expanding into a different milestone under the same label.
+- Why it matters: This prevented M002 from expanding into a different milestone under the same label.
 - Source: user
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: unmapped
-- Notes: Explicitly deferred to keep M002 focused.
+- Notes: Explicitly deferred during M002.
 
 ### R040 — Backend or platform rewrite beyond the current Angular and Supabase app shape
 - Class: constraint
 - Status: deferred
-- Description: Replatforming work is deferred; M002 should preserve the current app structure and make it truthful.
-- Why it matters: Rewrites would blur whether the actual problem was live-path correctness or architecture churn.
+- Description: Replatforming work is deferred; the product should preserve the current app structure unless a later milestone explicitly changes it.
+- Why it matters: Rewrites would blur whether the actual problem was product capability, live-path correctness, or architecture churn.
 - Source: user
 - Primary owning slice: none
 - Supporting slices: none
@@ -286,12 +352,23 @@ Guidelines:
 - Class: constraint
 - Status: deferred
 - Description: Schema changes should stay limited to what is required for the existing live loop to work truthfully.
-- Why it matters: Unbounded schema expansion would turn an integration milestone into a data-model redesign.
+- Why it matters: Unbounded schema expansion would turn integration work into a data-model redesign.
 - Source: user
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: unmapped
 - Notes: Explicitly deferred.
+
+### R050 — Richer motion design beyond core interaction polish
+- Class: quality-attribute
+- Status: deferred
+- Description: Expanded motion choreography and richer transitions beyond core usability-oriented polish can wait for a later milestone.
+- Why it matters: M003 should prioritize clarity, hierarchy, and coherence over decorative motion.
+- Source: inferred
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: unmapped
+- Notes: M003 keeps motion purposeful and restrained.
 
 ## Out of Scope
 
@@ -337,26 +414,37 @@ Guidelines:
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: n/a
-- Notes: Explicitly banned for M002.
+- Notes: Explicitly banned.
 
-### R043 — Calling M002 complete based only on isolated query checks without assembled live proof
+### R043 — Calling the live-Supabase milestone complete based only on isolated query checks without assembled live proof
 - Class: anti-feature
 - Status: out-of-scope
-- Description: The milestone cannot be declared done based only on piecemeal query validation without one assembled live intake → moderation → publication proof.
-- Why it matters: The user explicitly wants false confidence eliminated, which requires assembled proof.
+- Description: The live-path milestone cannot be declared done based only on piecemeal query validation without one assembled live intake → moderation → publication proof.
+- Why it matters: False confidence elimination requires assembled proof.
 - Source: inferred
 - Primary owning slice: none
 - Supporting slices: none
 - Validation: n/a
-- Notes: Proof must include a real integrated path.
+- Notes: Applies to M002 closeout logic.
+
+### R051 — Futuristic, neon, glass-heavy, or sci-fi visual styling
+- Class: anti-feature
+- Status: out-of-scope
+- Description: The redesign must not push the app toward a futuristic, neon, glass-heavy, or overtly high-tech visual identity.
+- Why it matters: This preserves the sober, trustworthy tone the user explicitly wants.
+- Source: user
+- Primary owning slice: none
+- Supporting slices: none
+- Validation: n/a
+- Notes: Applies across public, intake, auth, and reviewer surfaces.
 
 ## Traceability
 
 | ID | Class | Status | Primary owner | Supporting | Proof |
 |---|---|---|---|---|---|
-| R006 | operability | validated | M001/S03 | none | rerun evidence |
-| R007 | core-capability | validated | M001/S03 | M001/S05 | rerun evidence |
-| R014 | failure-visibility | validated | M001/S03 | M001/S04, M001/S05 | rerun evidence |
+| R006 | operability | validated | M001/S03 | none | validated |
+| R007 | core-capability | validated | M001/S03 | M001/S05 | validated |
+| R014 | failure-visibility | validated | M001/S03 | M001/S04, M001/S05 | validated |
 | R017 | core-capability | deferred | none | none | unmapped |
 | R018 | integration | deferred | none | none | unmapped |
 | R019 | integration | deferred | none | none | unmapped |
@@ -369,25 +457,33 @@ Guidelines:
 | R026 | constraint | out-of-scope | none | none | n/a |
 | R027 | primary-user-loop | active | M002/S01 | M002/S05 | mapped |
 | R028 | failure-visibility | active | M002/S01 | M002/S05 | mapped |
-| R029 | core-capability | validated | M002/S02 | M002/S05 | rerun evidence |
-| R030 | core-capability | validated | M002/S02 | M002/S03, M002/S05 | rerun evidence |
-| R031 | core-capability | validated | M002/S03 | M002/S05 | rerun evidence |
-| R032 | core-capability | validated | M002/S03 | M002/S04, M002/S05 | rerun evidence |
-| R033 | differentiator | validated | M002/S04 | M002/S05 | rerun evidence |
-| R034 | differentiator | validated | M002/S04 | M002/S05 | rerun evidence |
-| R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | rerun evidence |
-| R036 | operability | validated | M002/S04 | M002/S01, M002/S02, M002/S03 | rerun evidence |
+| R029 | core-capability | validated | M002/S02 | M002/S05 | validated |
+| R030 | core-capability | validated | M002/S02 | M002/S03, M002/S05 | validated |
+| R031 | core-capability | validated | M002/S03 | M002/S05 | validated |
+| R032 | core-capability | validated | M002/S03 | M002/S04, M002/S05 | validated |
+| R033 | differentiator | validated | M002/S04 | M002/S05 | validated |
+| R034 | differentiator | validated | M002/S04 | M002/S05 | validated |
+| R035 | constraint | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
+| R036 | operability | validated | M002/S04 | M002/S01, M002/S02, M002/S03 | validated |
 | R037 | failure-visibility | active | M002/S01 | M002/S02, M002/S03, M002/S04, M002/S05 | mapped |
-| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04, M002/S06 | rerun evidence |
+| R038 | launchability | active | M002/S05 | M002/S01, M002/S02, M002/S03, M002/S04, M002/S06 | mapped |
 | R039 | quality-attribute | deferred | none | none | unmapped |
 | R040 | constraint | deferred | none | none | unmapped |
 | R041 | constraint | deferred | none | none | unmapped |
 | R042 | anti-feature | out-of-scope | none | none | n/a |
 | R043 | anti-feature | out-of-scope | none | none | n/a |
+| R044 | core-capability | active | M003/S01 | M003/S02, M003/S03, M003/S04, M003/S05 | mapped |
+| R045 | quality-attribute | active | M003/S01 | M003/S05 | mapped |
+| R046 | differentiator | active | M003/S02 | M003/S05 | mapped |
+| R047 | primary-user-loop | active | M003/S03 | M003/S05 | mapped |
+| R048 | operability | active | M003/S04 | M003/S05 | mapped |
+| R049 | launchability | active | M003/S05 | M003/S01, M003/S02, M003/S03, M003/S04 | mapped |
+| R050 | quality-attribute | deferred | none | none | unmapped |
+| R051 | anti-feature | out-of-scope | none | none | n/a |
 
 ## Coverage Summary
 
-- Active requirements: 5
-- Mapped to slices: 5
-- Validated: 8
+- Active requirements: 11
+- Mapped to slices: 11
+- Validated: 10
 - Unmapped active requirements: 0
