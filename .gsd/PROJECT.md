@@ -24,6 +24,6 @@ See `.gsd/REQUIREMENTS.md` for the explicit capability contract, requirement sta
 
 - [x] M001: Safe intake and controlled review baseline — Anonymous intake, restricted reviewer moderation, and bounded public actor records are assembled in the real app, with milestone closeout noting that the freshest reviewer/build proof is current while the strongest end-to-end seal still partly depends on prior slice reruns.
 - [x] M002: Live Supabase truthfulness and verification — Intake, reviewer, and public record surfaces now use truthful live-first Supabase seams with explicit source/failure observability and no silent production-path demo fallback, but the required successful live end-to-end walkthrough remains blocked by the `/auth/sign-in` reviewer bootstrap defect documented in the canonical artifact set.
-- [ ] M003: Pattern analysis and structured linking — Duplicate detection, clustering, and reviewer-side pattern analysis surface repeat abuse more effectively.
+- [ ] M003: Reserved for fresh planning.
 - [ ] M004: External collaboration and controlled publishing — Partner workflows, structured exports, and broader controlled visibility are added.
 - [ ] M005: Resilience, governance, and launch hardening — Hosting, governance, recovery, and production-readiness are hardened for hostile conditions.
