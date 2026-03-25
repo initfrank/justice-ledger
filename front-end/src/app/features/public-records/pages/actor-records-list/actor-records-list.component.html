@@ -1,0 +1,139 @@
+<section class="min-h-screen bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.16),transparent_26%),linear-gradient(180deg,#020617_0%,#0f172a_45%,#111827_100%)] text-slate-100" data-testid="public-actor-list-page">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <header class="overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-slate-950/70 p-6 shadow-2xl shadow-cyan-950/20 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.35em] text-cyan-200/75">Eventos públicos</p>
+          <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl" data-testid="public-actor-list-heading">
+            Eventos documentados en expedientes públicos acotados
+          </h1>
+          <p class="mt-4 max-w-3xl text-base leading-7 text-slate-300">
+            Este listado reúne únicamente síntesis públicas aprobadas para difusión. Cada ficha muestra el evento reportado,
+            su contexto territorial y su estado visible sin exponer datos reservados del expediente original.
+          </p>
+        </div>
+        <button class="btn btn-sm rounded-full border-white/15 bg-transparent text-slate-200 hover:bg-white/10" (click)="reload()">
+          Recargar
+        </button>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3 text-sm" data-testid="public-actor-list-stats">
+        <div class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-slate-100">
+          <strong>{{ snapshot().totalRecords }}</strong> eventos visibles
+        </div>
+        <div class="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-cyan-50">
+          <strong>{{ snapshot().totalAccusations }}</strong> síntesis públicas en circulación
+        </div>
+      </div>
+    </header>
+
+    @if (telemetry().phase === 'loading') {
+      <div class="rounded-[2rem] border border-white/10 bg-slate-950/50 p-8 text-center text-slate-300" data-testid="public-actor-list-loading">
+        Cargando registros públicos…
+      </div>
+    } @else if (loadError()) {
+      <div class="rounded-[2rem] border border-rose-400/25 bg-rose-400/10 p-6 text-rose-100" data-testid="public-actor-list-error">
+        <h2 class="font-semibold">No pudimos abrir el registro público</h2>
+        <p class="mt-2 text-sm">{{ loadError() }}</p>
+        <p class="mt-3 text-sm text-rose-50/90">La ruta principal quedó detenida sin fallback demo/local para que el bloqueo de lectura en vivo sea visible.</p>
+      </div>
+    } @else if (!records().length) {
+      <div class="rounded-[2rem] border border-white/10 bg-slate-950/55 p-10 text-center" data-testid="public-actor-list-empty">
+        <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Aún sin fichas visibles</p>
+        <h2 class="mt-3 text-2xl font-semibold text-white">No hay registros públicos disponibles todavía.</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-300">
+          Cuando existan síntesis públicas aprobadas para difusión, aparecerán aquí con su estatus y contexto territorial.
+        </p>
+      </div>
+    } @else {
+      @if (highlightedRecord(); as featured) {
+        <article class="grid gap-5 rounded-[2rem] border border-cyan-300/20 bg-slate-950/75 p-6 shadow-2xl shadow-cyan-950/20 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:items-start" data-testid="public-actor-featured-card">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-cyan-100">
+                Ficha destacada
+              </span>
+              @if (featured.cityRegion) {
+                <span class="text-sm text-slate-300">{{ featured.cityRegion }}</span>
+              }
+            </div>
+
+            <div>
+              <h2 class="text-3xl font-semibold text-white">{{ featured.actorDisplayName }}</h2>
+              @if (featured.actorRole) {
+                <p class="mt-2 text-base text-cyan-100/90">{{ featured.actorRole }}</p>
+              }
+              <p class="mt-4 max-w-3xl text-sm leading-7 text-slate-300">{{ previewSummary(featured) }}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" data-testid="public-actor-featured-statuses">
+              @for (status of featured.statuses; track status.value) {
+                <span class="rounded-full border px-3 py-2 text-xs font-medium" [class]="statusTone(status)">{{ status.label }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5">
+            <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Resumen acotado</p>
+            <dl class="mt-4 space-y-4 text-sm">
+              <div>
+                <dt class="text-slate-400">Señalamientos públicos</dt>
+                <dd class="mt-1 text-lg font-semibold text-white">{{ accusationLabel(featured.accusationCount) }}</dd>
+              </div>
+              <div>
+                <dt class="text-slate-400">Última actualización visible</dt>
+                <dd class="mt-1 text-white">{{ featured.latestAccusationAt | date:'d MMM y, HH:mm':'UTC':'es' }}</dd>
+              </div>
+            </dl>
+
+            <a
+              class="btn mt-6 w-full rounded-full border-none bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+              [routerLink]="['/eventos', featured.slug]"
+              data-testid="public-actor-featured-link"
+            >
+              Ver evento público
+            </a>
+          </div>
+        </article>
+      }
+
+      <div class="grid gap-4 lg:grid-cols-2" data-testid="public-actor-list-grid">
+        @for (record of remainingRecords(); track trackBySlug($index, record)) {
+          <article class="flex h-full flex-col rounded-[2rem] border border-white/10 bg-slate-950/65 p-5 shadow-xl shadow-slate-950/25" [attr.data-record-slug]="record.slug">
+            <div class="flex flex-wrap items-center gap-3 text-sm text-slate-300">
+              @if (record.cityRegion) {
+                <span>{{ record.cityRegion }}</span>
+              }
+              <span class="text-slate-600">•</span>
+              <span>{{ accusationLabel(record.accusationCount) }}</span>
+            </div>
+
+            <div class="mt-4 flex-1 space-y-4">
+              <div>
+                <h2 class="text-2xl font-semibold text-white">{{ record.actorDisplayName }}</h2>
+                @if (record.actorRole) {
+                  <p class="mt-1 text-sm text-cyan-100/85">{{ record.actorRole }}</p>
+                }
+              </div>
+
+              <p class="text-sm leading-7 text-slate-300">{{ previewSummary(record) }}</p>
+
+              <div class="flex flex-wrap gap-2" data-testid="public-actor-statuses">
+                @for (status of record.statuses; track status.value) {
+                  <span class="rounded-full border px-3 py-2 text-xs font-medium" [class]="statusTone(status)">{{ status.label }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-slate-400">
+              <span>{{ record.latestAccusationAt | date:'d MMM y':'UTC':'es' }}</span>
+              <a class="font-medium text-cyan-200 transition hover:text-cyan-100" [routerLink]="['/eventos', record.slug]" [attr.aria-label]="'Abrir evento ' + record.actorDisplayName">
+                Abrir ficha →
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,110 @@
+/* Global visual theme */
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  color-scheme: dark;
+  --jl-bg: #020617;
+  --jl-bg-soft: #0f172a;
+  --jl-panel: rgba(15, 23, 42, 0.78);
+  --jl-panel-strong: rgba(15, 23, 42, 0.92);
+  --jl-border: rgba(148, 163, 184, 0.14);
+  --jl-text: #e5eef7;
+  --jl-muted: rgba(226, 232, 240, 0.72);
+  --jl-accent: #67e8f9;
+  --jl-accent-strong: #22d3ee;
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 26%),
+    linear-gradient(180deg, var(--jl-bg) 0%, var(--jl-bg-soft) 58%, #111827 100%);
+  color: var(--jl-text);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+input,
+textarea,
+select {
+  color: var(--jl-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+dt,
+small,
+label,
+span {
+  text-wrap: pretty;
+}
+
+code,
+.badge,
+.stat-value,
+.stat-title,
+.stat-desc,
+dt,
+dd,
+input,
+textarea,
+select,
+button {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: white;
+}

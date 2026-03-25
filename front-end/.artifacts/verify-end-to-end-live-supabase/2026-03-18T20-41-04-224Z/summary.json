@@ -1,0 +1,21 @@
+{
+  "commandName": "verify:end-to-end-live-supabase",
+  "startedAt": "2026-03-18T20:41:35.805Z",
+  "completedAt": "2026-03-18T20:41:35.805Z",
+  "result": "error",
+  "error": "locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Email address')\u001b[22m\n\n    at bootstrapReviewerSessionIfNeeded (C:\\Users\\fafv5\\source\\repos\\justice-ledger\\front-end\\scripts\\verify-end-to-end-live-supabase.mjs:446:42)\n    at async runWalkthrough (C:\\Users\\fafv5\\source\\repos\\justice-ledger\\front-end\\scripts\\verify-end-to-end-live-supabase.mjs:470:3)\n    at async main (C:\\Users\\fafv5\\source\\repos\\justice-ledger\\front-end\\scripts\\verify-end-to-end-live-supabase.mjs:825:15)\n    at async file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:885:1",
+  "stageOrder": [
+    "/intake submission",
+    "reviewer queue visibility",
+    "reviewer case detail visibility",
+    "moderation/publication persistence",
+    "/actores visibility",
+    "/actores/:slug visibility"
+  ],
+  "artifacts": {
+    "runArtifactDir": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-41-04-224Z",
+    "summary": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-41-04-224Z\\summary.json",
+    "timeline": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-41-04-224Z\\timeline.log",
+    "trace": null
+  }
+}

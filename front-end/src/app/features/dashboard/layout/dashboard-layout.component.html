@@ -1,0 +1,133 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 flex">
+  <aside
+    class="border-r border-white/10 bg-slate-900/95 backdrop-blur flex flex-col transition-all duration-300 ease-in-out"
+    [class.w-72]="!sidebarCollapsed()"
+    [class.w-20]="sidebarCollapsed()">
+
+    <div class="p-4 border-b border-white/10 flex items-start justify-between gap-3">
+      @if (!sidebarCollapsed()) {
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.3em] text-cyan-300/80">Justice Ledger</p>
+          <div class="flex items-center gap-2">
+            <div class="h-10 w-10 rounded-2xl bg-cyan-400/15 border border-cyan-300/20 flex items-center justify-center text-cyan-200">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9c0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-semibold text-lg">Mesa revisora</h1>
+              <p class="text-sm text-slate-400">Back office de moderación segura</p>
+            </div>
+          </div>
+        </div>
+      }
+      <button
+        (click)="toggleSidebar()"
+        class="btn btn-ghost btn-sm btn-square text-slate-300 hover:bg-white/10"
+        [class.mx-auto]="sidebarCollapsed()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300"
+             [class.rotate-180]="sidebarCollapsed()"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-4 py-5 border-b border-white/10">
+      @if (!sidebarCollapsed()) {
+        <div class="rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 via-slate-900 to-slate-950 p-4 space-y-3">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-400">Casos visibles</span>
+            <strong class="text-cyan-200">{{ queueCount() }}</strong>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-400">Listos para síntesis pública</span>
+            <strong class="text-emerald-300">{{ publicationReady() }}</strong>
+          </div>
+          <p class="text-xs text-slate-500">La cola y los estados se alimentan desde ReviewerModerationService.</p>
+        </div>
+      }
+    </div>
+
+    <nav class="flex-1 p-4">
+      <ul class="menu gap-2">
+        <li>
+          <a routerLink="/dashboard"
+             [routerLinkActiveOptions]="{ exact: true }"
+             routerLinkActive="active"
+             class="flex items-center gap-3 rounded-2xl"
+             [class.justify-center]="sidebarCollapsed()"
+             [class.tooltip]="sidebarCollapsed()"
+             [class.tooltip-right]="sidebarCollapsed()"
+             [attr.data-tip]="sidebarCollapsed() ? 'Cola de moderación' : null">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            @if (!sidebarCollapsed()) {
+              <span>Cola de moderación</span>
+            }
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="p-4 border-t border-white/10 space-y-3">
+      @if (!sidebarCollapsed()) {
+        <div class="rounded-2xl border border-amber-300/15 bg-amber-300/5 p-3 text-xs text-amber-100/80">
+          Mantén contacto y evidencia en sus secciones confidenciales. La síntesis pública debe excluir pistas personales.
+        </div>
+      }
+      <button
+        (click)="onSignOut()"
+        class="btn btn-ghost btn-sm w-full gap-2 text-slate-200 hover:bg-white/10"
+        [class.btn-square]="sidebarCollapsed()"
+        [class.tooltip]="sidebarCollapsed()"
+        [class.tooltip-right]="sidebarCollapsed()"
+        [attr.data-tip]="sidebarCollapsed() ? 'Cerrar sesión' : null">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        @if (!sidebarCollapsed()) {
+          <span>Cerrar sesión</span>
+        }
+      </button>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-slate-950/80 backdrop-blur border-b border-white/10 px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <button (click)="toggleSidebar()" class="btn btn-ghost btn-sm btn-square lg:hidden text-slate-200 hover:bg-white/10">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <p class="text-xs uppercase tracking-[0.25em] text-slate-500">Moderación segura</p>
+          <h2 class="text-xl font-semibold text-white truncate">Revisa, documenta y prepara síntesis públicas acotadas</h2>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-100">
+          <span class="h-2 w-2 rounded-full bg-emerald-300"></span>
+          {{ publicationReady() }} lista(s) para publicación
+        </div>
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost rounded-full px-3 text-slate-200 hover:bg-white/10">
+            <div class="w-8 h-8 rounded-full bg-cyan-300/15 text-cyan-100 flex items-center justify-center font-semibold">R</div>
+            <span class="hidden md:inline">Persona revisora</span>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-xl bg-slate-900 border border-white/10 rounded-box w-56 text-slate-100">
+            <li><a routerLink="/dashboard">Abrir cola</a></li>
+            <li><a (click)="onSignOut()">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-6 overflow-auto bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.10),_transparent_30%),linear-gradient(180deg,_rgba(15,23,42,0.98),_rgba(2,6,23,1))]">
+      <router-outlet />
+    </main>
+  </div>
+</div>

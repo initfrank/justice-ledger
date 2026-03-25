@@ -1,0 +1,73 @@
+<section class="auth-shell">
+  <div class="auth-panel auth-copy">
+    <a (click)="navigateToLanding()" class="back-link">
+      <span aria-hidden="true">←</span>
+      <span>Volver al portal</span>
+    </a>
+
+    <p class="auth-kicker">Alta revisora</p>
+    <h1>Crear acceso interno</h1>
+    <p class="auth-lead">
+      Esta pantalla mantiene el mismo lenguaje visual del ingreso y del resto del producto. El alta se hace con
+      correo y contraseña, sin dependencias sociales ni rutas paralelas de autenticación.
+    </p>
+
+    <div class="auth-points">
+      <article>
+        <h2>Acceso controlado</h2>
+        <p>La cuenta resultante sigue entrando por la misma puerta revisora.</p>
+      </article>
+      <article>
+        <h2>Menos fricción visual</h2>
+        <p>Una sola estructura de formulario y una sola jerarquía cromática.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="auth-panel auth-card-wrap">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <p class="auth-section-label">Crear acceso</p>
+        <h2>Alta de revisor</h2>
+        <p>Registra un correo y una contraseña para el equipo que trabajará en la mesa revisora.</p>
+      </div>
+
+      <form (ngSubmit)="onSignUp()" class="auth-form" [formGroup]="signUpForm" novalidate>
+        <label>
+          <span>Correo</span>
+          <input
+            type="email"
+            placeholder="revisor@dominio.org"
+            formControlName="email"
+            autocomplete="email" />
+        </label>
+
+        <label>
+          <span>Contraseña</span>
+          <input
+            type="password"
+            placeholder="Crea una contraseña segura"
+            formControlName="password"
+            autocomplete="new-password" />
+        </label>
+
+        <p class="auth-helper">Debe tener al menos 8 caracteres.</p>
+
+        @if(signUpForm.errors?.['serverError']) {
+          <p class="auth-error">
+            {{ signUpForm.errors?.['serverError'] }}
+          </p>
+        }
+
+        <button type="submit" class="auth-submit">
+          Crear acceso
+        </button>
+
+        <p class="auth-switch">
+          ¿Ya tienes cuenta?
+          <button type="button" (click)="navigateToSignIn()">Entrar</button>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

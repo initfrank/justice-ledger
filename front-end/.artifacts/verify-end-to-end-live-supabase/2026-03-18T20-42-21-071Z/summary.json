@@ -1,0 +1,21 @@
+{
+  "commandName": "verify:end-to-end-live-supabase",
+  "startedAt": "2026-03-18T20:42:22.018Z",
+  "completedAt": "2026-03-18T20:42:22.018Z",
+  "result": "error",
+  "error": "Error: Reviewer credential bootstrap did not leave sign-in route. Diagnostics: {\"authDiagnostics\":\"Estado de acceso revisorLa autenticación de revisor está lista para intentar iniciar sesión. Preparación: configured · Resultado: idle\",\"authError\":null}\n    at bootstrapReviewerSessionIfNeeded (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:463:11)\n    at async runWalkthrough (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:477:3)\n    at async main (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:832:15)\n    at async file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:892:1",
+  "stageOrder": [
+    "/intake submission",
+    "reviewer queue visibility",
+    "reviewer case detail visibility",
+    "moderation/publication persistence",
+    "/actores visibility",
+    "/actores/:slug visibility"
+  ],
+  "artifacts": {
+    "runArtifactDir": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-42-21-071Z",
+    "summary": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-42-21-071Z\\summary.json",
+    "timeline": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-42-21-071Z\\timeline.log",
+    "trace": null
+  }
+}
