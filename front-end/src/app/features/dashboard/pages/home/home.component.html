@@ -1,0 +1,102 @@
+<section class="space-y-6" data-testid="reviewer-queue-page">
+  <header class="rounded-[2rem] border border-cyan-300/15 bg-slate-900/70 p-6 shadow-2xl shadow-cyan-950/20">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Cola de moderación</p>
+        <h1 class="mt-2 text-3xl font-semibold text-white">Casos entrantes para revisión segura</h1>
+        <p class="mt-3 max-w-3xl text-sm text-slate-300">
+          Prioriza la revisión, separa contacto/evidencia confidencial del expediente principal y prepara síntesis públicas sin revelar datos prohibidos.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button class="btn btn-sm btn-outline border-white/15 text-slate-200 hover:bg-white/10" (click)="reloadQueue()">Recargar</button>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-3 text-sm">
+      <div class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-slate-200">
+        <strong>{{ queue().length }}</strong> casos activos
+      </div>
+      <div class="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-4 py-2 text-emerald-100">
+        <strong>{{ publicationReadyCount() }}</strong> listos para publicación
+      </div>
+      <div class="rounded-full px-4 py-2"
+           [class.border]="true"
+           [class.border-emerald-300/20]="telemetry().liveReadStatus === 'success'"
+           [class.bg-emerald-400/10]="telemetry().liveReadStatus === 'success'"
+           [class.text-emerald-100]="telemetry().liveReadStatus === 'success'"
+           [class.border-amber-300/20]="telemetry().liveReadStatus === 'loading'"
+           [class.bg-amber-300/10]="telemetry().liveReadStatus === 'loading'"
+           [class.text-amber-100]="telemetry().liveReadStatus === 'loading'"
+           [class.border-rose-300/20]="telemetry().liveReadStatus === 'blocked'"
+           [class.bg-rose-300/10]="telemetry().liveReadStatus === 'blocked'"
+           [class.text-rose-100]="telemetry().liveReadStatus === 'blocked'"
+           [class.border-white/10]="telemetry().liveReadStatus === 'idle'"
+           [class.bg-white/5]="telemetry().liveReadStatus === 'idle'"
+           [class.text-slate-200]="telemetry().liveReadStatus === 'idle'">
+        {{ reviewerStatusPillLabel() }}
+      </div>
+    </div>
+  </header>
+
+  @if (telemetry().queuePhase === 'loading') {
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900/50 p-8 text-center text-slate-300" data-testid="queue-loading">
+      Cargando cola de moderación…
+    </div>
+  } @else if (loadError()) {
+    <div class="rounded-[2rem] border border-rose-400/25 bg-rose-400/10 p-6 text-rose-100" data-testid="queue-error">
+      <h2 class="font-semibold">No pudimos cargar la cola</h2>
+      <p class="mt-2 text-sm">{{ loadError() }}</p>
+      <p class="mt-3 text-sm text-rose-50/90">La ruta principal sigue bloqueada hasta que vuelva la lectura desde {{ sourceLabel() }}; no se mostró ningún fallback demo/local.</p>
+    </div>
+  } @else if (!queue().length) {
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900/50 p-8 text-center text-slate-300" data-testid="queue-empty">
+      No hay casos en la cola de moderación.
+    </div>
+  } @else {
+    <div class="grid gap-4" data-testid="queue-list">
+      @for (item of queue(); track trackByCaseToken($index, item)) {
+        <article class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-5 shadow-xl shadow-slate-950/30" [attr.data-case-token]="item.caseToken">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div class="space-y-4 min-w-0">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="badge {{ statusBadgeClass(item) }} text-xs" data-testid="queue-status-badge">{{ item.statusLabel }}</span>
+                @if (item.publicationReady) {
+                  <span class="badge badge-success badge-outline text-xs">Síntesis pública preparada</span>
+                }
+                <span class="text-xs uppercase tracking-[0.25em] text-slate-500">{{ item.caseToken }}</span>
+              </div>
+
+              <div>
+                <h2 class="text-xl font-semibold text-white">{{ item.incidentType }}</h2>
+                <p class="mt-1 text-sm text-slate-300">{{ item.incidentLocation }}</p>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2 text-sm">
+                <div>
+                  <p class="text-slate-500">Fecha del incidente</p>
+                  <p class="text-slate-100">{{ item.incidentDate | date:'d MMM y':'UTC':'es' }}</p>
+                </div>
+                <div>
+                  <p class="text-slate-500">Ingreso</p>
+                  <p class="text-slate-100">{{ item.submittedAt | date:'d MMM y, HH:mm':'UTC':'es' }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 lg:items-end lg:text-right">
+              <p class="max-w-sm text-sm text-slate-400">Abre el expediente para separar el reporte principal del contacto confidencial, revisar evidencia y registrar la síntesis pública acotada.</p>
+              <a
+                class="btn rounded-full border-none bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+                [routerLink]="['/dashboard/cases', item.caseToken]"
+                [attr.aria-label]="'Abrir caso ' + item.caseToken"
+              >
+                Abrir caso
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

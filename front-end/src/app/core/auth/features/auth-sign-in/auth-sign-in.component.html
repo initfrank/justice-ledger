@@ -1,0 +1,83 @@
+<section class="auth-shell">
+  <div class="auth-panel auth-copy">
+    <a (click)="navigateToLanding()" class="back-link">
+      <span aria-hidden="true">←</span>
+      <span>Volver al portal</span>
+    </a>
+
+    <p class="auth-kicker">Acceso restringido</p>
+    <h1>Mesa revisora</h1>
+    <p class="auth-lead">
+      Ingresa con correo y contraseña del equipo revisor. Este acceso mantiene visibles los diagnósticos
+      del canal de autenticación sin mezclar la pantalla con proveedores que no vas a usar.
+    </p>
+
+    <div class="auth-points">
+      <article>
+        <h2>Lectura honesta</h2>
+        <p>El estado del canal revisor se muestra antes de entrar a la cola.</p>
+      </article>
+      <article>
+        <h2>Sin proveedor externo</h2>
+        <p>El ingreso queda normalizado a correo y contraseña.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="auth-panel auth-card-wrap">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <p class="auth-section-label">Ingreso</p>
+        <h2>Identificación revisora</h2>
+        <p>Usa las credenciales del equipo para abrir la cola y continuar la moderación.</p>
+      </div>
+
+      <div
+        class="auth-diagnostics"
+        data-testid="reviewer-auth-diagnostics"
+        [class.auth-diagnostics-warning]="diagnostics().outcome === 'missing-config'"
+        [class.auth-diagnostics-error]="diagnostics().outcome === 'client-error' || diagnostics().outcome === 'invalid-credentials'">
+        <div class="auth-diagnostics-title">Estado de acceso revisor</div>
+        <div class="auth-diagnostics-message">{{ diagnostics().message }}</div>
+        <div class="auth-diagnostics-meta">
+          Preparación: {{ diagnostics().readiness }} · Resultado: {{ diagnostics().outcome }}
+        </div>
+      </div>
+
+      <form (ngSubmit)="onSignIn()" class="auth-form" [formGroup]="signinForm" novalidate>
+        <label>
+          <span>Correo</span>
+          <input
+            type="email"
+            placeholder="revisor@dominio.org"
+            formControlName="email"
+            autocomplete="email" />
+        </label>
+
+        <label>
+          <span>Contraseña</span>
+          <input
+            type="password"
+            placeholder="Ingresa tu contraseña"
+            formControlName="password"
+            autocomplete="current-password" />
+        </label>
+
+        @if(signinForm.errors?.['serverError']) {
+          <p class="auth-error" data-testid="reviewer-auth-error">
+            {{ signinForm.errors?.['serverError'] }}
+          </p>
+        }
+
+        <button type="submit" class="auth-submit" [disabled]="submitState() === 'submitting'">
+          {{ submitState() === 'submitting' ? 'Ingresando…' : 'Entrar a revisión' }}
+        </button>
+
+        <p class="auth-switch">
+          ¿Necesitas una cuenta nueva?
+          <button type="button" (click)="navigateToSignUp()">Crear acceso</button>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

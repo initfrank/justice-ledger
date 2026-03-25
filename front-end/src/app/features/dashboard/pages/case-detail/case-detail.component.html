@@ -1,0 +1,288 @@
+<section class="space-y-6" data-testid="reviewer-case-detail-page">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a routerLink="/dashboard" class="btn btn-ghost btn-sm rounded-full text-slate-200 hover:bg-white/10">← Volver a la cola</a>
+    @if (selectedCase()) {
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="badge {{ statusBadgeClass(currentStatus()) }}" data-testid="case-detail-status">{{ selectedCase()!.moderation.status }}</span>
+        @if (publicationSummaryReady()) {
+          <span class="badge badge-success badge-outline">Síntesis pública lista</span>
+        }
+        <span class="text-xs uppercase tracking-[0.25em] text-slate-500">{{ selectedCase()!.caseToken }}</span>
+      </div>
+    }
+  </div>
+
+  @if (telemetry().detailPhase === 'loading' && !selectedCase()) {
+    <div class="rounded-[2rem] border border-white/10 bg-slate-900/60 p-8 text-center text-slate-300" data-testid="case-detail-loading">
+      Cargando expediente…
+    </div>
+  } @else if (detailError() && !selectedCase()) {
+    <div class="rounded-[2rem] border border-rose-400/25 bg-rose-400/10 p-6 text-rose-100" data-testid="case-detail-error">
+      <h1 class="text-lg font-semibold">No pudimos abrir el caso</h1>
+      <p class="mt-2 text-sm">{{ detailError() }}</p>
+    </div>
+  } @else if (selectedCase(); as caseView) {
+    <header class="rounded-[2rem] border border-cyan-300/15 bg-slate-900/75 p-6 shadow-2xl shadow-cyan-950/20">
+      <div class="flex flex-wrap items-start justify-between gap-6">
+        <div class="min-w-0 flex-1">
+          <h1 class="text-3xl font-semibold text-white">{{ caseView.core.report.incidentType }}</h1>
+        </div>
+
+        <div class="min-w-[16rem] rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-200">
+          <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Ritmo del caso</p>
+          <div class="mt-4 grid gap-3">
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3">
+              <p class="text-slate-500">Recibido</p>
+              <p class="mt-1 font-medium text-white">{{ caseView.core.submittedAt | date:'d MMM y, HH:mm':'UTC':'es' }}</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3">
+              <p class="text-slate-500">Fase actual</p>
+              <p class="mt-1 font-medium text-white">{{ currentStatus() }}</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3">
+              <p class="text-slate-500">Salida pública</p>
+              <p class="mt-1 font-medium text-white">{{ publicationSummaryReady() ? 'Síntesis preparada' : 'Pendiente' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 text-sm">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <dt class="text-slate-500">Fecha del incidente</dt>
+          <dd class="mt-1 text-slate-100">{{ caseView.core.report.incidentDate | date:'d MMM y':'UTC':'es' }}</dd>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <dt class="text-slate-500">Lugar reportado</dt>
+          <dd class="mt-1 text-slate-100">{{ caseView.core.report.incidentLocation }}</dd>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <dt class="text-slate-500">Personas involucradas</dt>
+          <dd class="mt-1 text-slate-100">{{ caseView.core.report.peopleInvolved }}</dd>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <dt class="text-slate-500">Preferencia de seguimiento</dt>
+          <dd class="mt-1 text-slate-100">{{ caseView.core.report.contactPreference }}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="rounded-[2rem] border border-white/10 bg-slate-900/78 p-6 shadow-2xl shadow-slate-950/35">
+      <div class="overflow-x-auto pb-2">
+        <div role="tablist" class="tabs tabs-boxed inline-flex min-w-max gap-1 rounded-[1.25rem] border border-white/10 bg-slate-950/80 p-1.5 shadow-lg shadow-slate-950/30" aria-label="Secciones del caso">
+          @for (tab of tabOptions(); track tab.id) {
+            <button
+              type="button"
+              role="tab"
+              class="tab h-auto rounded-[0.95rem] border border-transparent px-4 py-3 text-sm font-medium transition-all duration-150"
+              [class.tab-active]="isActiveTab(tab.id)"
+              [class.bg-cyan-300]="isActiveTab(tab.id)"
+              [class.text-slate-950]="isActiveTab(tab.id)"
+              [class.shadow-md]="isActiveTab(tab.id)"
+              [class.shadow-cyan-950/20]="isActiveTab(tab.id)"
+              [class.text-slate-300]="!isActiveTab(tab.id)"
+              [class.hover:text-white]="!isActiveTab(tab.id)"
+              [class.hover:bg-white/5]="!isActiveTab(tab.id)"
+              [attr.aria-selected]="isActiveTab(tab.id)"
+              (click)="setActiveTab(tab.id)">
+              {{ tab.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
+        <div>
+          @if (detailError()) {
+            <div class="mb-5 max-w-2xl rounded-2xl border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-100">
+              {{ detailError() }}
+            </div>
+          }
+
+          @if (isActiveTab('overview')) {
+            <div class="space-y-6">
+              <article class="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
+                <p class="text-xs uppercase tracking-[0.24em] text-slate-500">Narrativa base</p>
+                <p class="mt-4 text-sm leading-7 text-slate-200">{{ caseView.core.report.narrative }}</p>
+              </article>
+            </div>
+          }
+
+          @if (isActiveTab('contact')) {
+            <section class="rounded-[1.75rem] border border-rose-300/15 bg-slate-950/40 p-6" data-testid="confidential-contact-section">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.25em] text-rose-200/70">Canal reservado</p>
+                  <h3 class="mt-2 text-xl font-semibold text-white">Contacto seguro</h3>
+                </div>
+                <span class="badge badge-outline border-rose-300/25 text-rose-100">No publicar</span>
+              </div>
+              @if (confidentialContact(); as contact) {
+                <dl class="mt-6 grid gap-4 sm:grid-cols-2 text-sm">
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"><dt class="text-slate-500">Nombre</dt><dd class="mt-1 text-slate-100">{{ contact.name || 'Sin nombre' }}</dd></div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"><dt class="text-slate-500">Teléfono</dt><dd class="mt-1 text-slate-100">{{ contact.phone || 'No compartido' }}</dd></div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"><dt class="text-slate-500">Correo</dt><dd class="mt-1 text-slate-100">{{ contact.email || 'No compartido' }}</dd></div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"><dt class="text-slate-500">Canal preferido</dt><dd class="mt-1 text-slate-100">{{ contact.preferredChannel || 'Sin preferencia' }}</dd></div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"><dt class="text-slate-500">Ventana segura</dt><dd class="mt-1 text-slate-100">{{ contact.safeContactWindow || 'Sin ventana definida' }}</dd></div>
+                  <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 sm:col-span-2"><dt class="text-slate-500">Notas</dt><dd class="mt-1 text-slate-100">{{ contact.notes || 'Sin notas adicionales' }}</dd></div>
+                </dl>
+              } @else {
+                <p class="mt-5 text-sm text-slate-400">La persona reportante no dejó datos de contacto confidencial.</p>
+              }
+            </section>
+          }
+
+          @if (isActiveTab('evidence')) {
+            <section class="rounded-[1.75rem] border border-amber-300/15 bg-slate-950/40 p-6" data-testid="confidential-evidence-section">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.25em] text-amber-200/70">Material reservado</p>
+                  <h3 class="mt-2 text-xl font-semibold text-white">Evidencia y referencias</h3>
+                </div>
+                <span class="badge badge-outline border-amber-300/25 text-amber-100">Acceso revisor</span>
+              </div>
+              @if (companionEvidence().length) {
+                <div class="mt-6 grid gap-4">
+                  @for (evidence of companionEvidence(); track evidence.clientId) {
+                    <article class="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 text-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h4 class="font-medium text-white">{{ evidence.name }}</h4>
+                        <span class="badge badge-outline text-slate-200">{{ evidence.kind }}</span>
+                      </div>
+                      <p class="mt-3 leading-6 text-slate-300">{{ evidence.description || 'Sin descripción adicional.' }}</p>
+                      <div class="mt-4 grid gap-2 text-slate-400 md:grid-cols-2">
+                        @if (evidence.sourceUrl) {
+                          <span>Fuente: {{ evidence.sourceUrl }}</span>
+                        }
+                        @if (evidence.fileName) {
+                          <span>Archivo: {{ evidence.fileName }}</span>
+                        }
+                        @if (evidence.sizeBytes) {
+                          <span>Tamaño: {{ evidence.sizeBytes }} bytes</span>
+                        }
+                      </div>
+                    </article>
+                  }
+                </div>
+              } @else {
+                <p class="mt-5 text-sm text-slate-400">No hay evidencia adjunta para este caso.</p>
+              }
+            </section>
+          }
+
+          @if (isActiveTab('moderation')) {
+            <section class="rounded-[1.75rem] border border-white/10 bg-slate-950/35 p-6" data-testid="moderation-actions-section">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.25em] text-slate-500">Decisión interna</p>
+                  <h3 class="mt-2 text-xl font-semibold text-white">Actualizar estado del caso</h3>
+                </div>
+                @if (publicStatusBlocked()) {
+                  <div class="max-w-sm rounded-2xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+                    Guarda primero la síntesis pública si quieres mover este caso a <strong>ready-for-publication</strong> o <strong>published</strong>.
+                  </div>
+                }
+              </div>
+
+              <form class="mt-6 space-y-5" [formGroup]="moderationForm" (ngSubmit)="saveModeration()">
+                <label class="form-control w-full">
+                  <span class="label-text text-slate-300">Estado de moderación</span>
+                  <select class="select select-bordered h-12 rounded-2xl border-white/10 bg-slate-950/80 text-slate-100" formControlName="status">
+                    @for (option of statusOptions; track option.value) {
+                      <option [value]="option.value">{{ option.label }}</option>
+                    }
+                  </select>
+                </label>
+
+                <label class="form-control w-full">
+                  <span class="label-text text-slate-300">Notas internas</span>
+                  <textarea class="textarea textarea-bordered min-h-32 rounded-[1.5rem] border-white/10 bg-slate-950/80 text-slate-100" formControlName="reviewerNotes"></textarea>
+                </label>
+
+                <label class="form-control w-full">
+                  <span class="label-text text-slate-300">Resumen de corroboración</span>
+                  <textarea class="textarea textarea-bordered min-h-28 rounded-[1.5rem] border-white/10 bg-slate-950/80 text-slate-100" formControlName="corroborationSummary"></textarea>
+                </label>
+
+                <div class="flex justify-end">
+                  <button class="btn min-w-[12rem] rounded-full border-none bg-white text-slate-950 hover:bg-slate-100" type="submit" [disabled]="actionBusy()" data-testid="save-moderation-button">
+                    {{ actionBusy() ? 'Guardando…' : 'Guardar estado' }}
+                  </button>
+                </div>
+              </form>
+            </section>
+          }
+
+          @if (isActiveTab('publication')) {
+            <section class="rounded-[1.75rem] border border-emerald-300/15 bg-slate-950/35 p-6" data-testid="publication-summary-section">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.25em] text-emerald-200/70">Salida pública acotada</p>
+                  <h3 class="mt-2 text-xl font-semibold text-white">Síntesis para publicación</h3>
+                </div>
+                @if (publicationSummaryReady()) {
+                  <span class="badge badge-success">Lista</span>
+                }
+              </div>
+              <p class="mt-3 text-sm leading-6 text-slate-400">{{ bannedDetailReminder }}</p>
+
+              <form class="mt-6 space-y-5" [formGroup]="publicationForm" (ngSubmit)="savePublicationSummary()">
+                <div class="grid gap-5 xl:grid-cols-2">
+                  <label class="form-control w-full">
+                    <span class="label-text text-slate-300">Nombre público del actor</span>
+                    <input class="input input-bordered h-12 rounded-2xl border-white/10 bg-slate-950/80 text-slate-100" type="text" formControlName="actorDisplayName" />
+                  </label>
+
+                  <label class="form-control w-full">
+                    <span class="label-text text-slate-300">Rol o categoría</span>
+                    <input class="input input-bordered h-12 rounded-2xl border-white/10 bg-slate-950/80 text-slate-100" type="text" formControlName="actorRole" />
+                  </label>
+                </div>
+
+                <label class="form-control w-full">
+                  <span class="label-text text-slate-300">Resumen del incidente</span>
+                  <textarea class="textarea textarea-bordered min-h-36 rounded-[1.5rem] border-white/10 bg-slate-950/80 text-slate-100" formControlName="incidentSummary"></textarea>
+                </label>
+
+                <div class="grid gap-5 xl:grid-cols-2">
+                  <label class="form-control w-full">
+                    <span class="label-text text-slate-300">Ciudad o región</span>
+                    <input class="input input-bordered h-12 rounded-2xl border-white/10 bg-slate-950/80 text-slate-100" type="text" formControlName="cityRegion" />
+                  </label>
+
+                  <label class="form-control w-full">
+                    <span class="label-text text-slate-300">Etiquetas (separadas por coma)</span>
+                    <input class="input input-bordered h-12 rounded-2xl border-white/10 bg-slate-950/80 text-slate-100" type="text" formControlName="tags" />
+                  </label>
+                </div>
+
+                <div class="flex justify-end">
+                  <button class="btn min-w-[14rem] rounded-full border-none bg-emerald-300 text-slate-950 hover:bg-emerald-200" type="submit" [disabled]="publicationBusy()" data-testid="save-publication-button">
+                    {{ publicationBusy() ? 'Guardando…' : 'Guardar síntesis pública' }}
+                  </button>
+                </div>
+              </form>
+            </section>
+          }
+        </div>
+
+        <aside class="space-y-5 rounded-[2rem] border border-white/10 bg-slate-900/72 p-5 shadow-xl shadow-slate-950/30">
+          @if (statusMessage()) {
+            <div class="rounded-[1.5rem] border border-emerald-400/25 bg-emerald-400/10 p-4 text-sm text-emerald-100" data-testid="case-detail-feedback">{{ statusMessage() }}</div>
+          }
+
+          <div class="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200">
+            <p class="text-xs uppercase tracking-[0.25em] text-slate-500">Siguiente paso sugerido</p>
+            <p class="mt-3 leading-6 text-slate-100">
+              @if (!publicationSummaryReady()) {
+                Completa la pestaña <strong>Publicación</strong> y guarda la síntesis pública.
+              } @else {
+                Vuelve a <strong>Moderación</strong> para mover el caso a <strong>ready-for-publication</strong> o <strong>published</strong>.
+              }
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  }
+</section>

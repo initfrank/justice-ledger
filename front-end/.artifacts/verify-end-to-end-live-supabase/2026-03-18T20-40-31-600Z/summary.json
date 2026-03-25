@@ -1,0 +1,21 @@
+{
+  "commandName": "verify:end-to-end-live-supabase",
+  "startedAt": "2026-03-18T20:40:31.620Z",
+  "completedAt": "2026-03-18T20:40:31.620Z",
+  "result": "error",
+  "error": "TypeError: Cannot read properties of undefined (reading 'launch')\n    at createBrowserContext (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:368:28)\n    at runWalkthrough (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:465:9)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async main (file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:821:15)\n    at async file:///C:/Users/fafv5/source/repos/justice-ledger/front-end/scripts/verify-end-to-end-live-supabase.mjs:881:1",
+  "stageOrder": [
+    "/intake submission",
+    "reviewer queue visibility",
+    "reviewer case detail visibility",
+    "moderation/publication persistence",
+    "/actores visibility",
+    "/actores/:slug visibility"
+  ],
+  "artifacts": {
+    "runArtifactDir": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-40-31-600Z",
+    "summary": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-40-31-600Z\\summary.json",
+    "timeline": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-40-31-600Z\\timeline.log",
+    "trace": null
+  }
+}

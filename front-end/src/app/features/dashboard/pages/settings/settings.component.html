@@ -1,0 +1,121 @@
+<div class="space-y-6">
+  <header class="rounded-[2rem] border border-cyan-300/15 bg-slate-900/70 p-6 shadow-2xl shadow-cyan-950/20">
+    <p class="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Preferencias</p>
+    <h2 class="mt-2 text-3xl font-semibold text-white">Configuración operativa</h2>
+    <p class="mt-3 max-w-3xl text-sm text-slate-300">
+      Esta sección sigue siendo una plantilla de ajustes, pero ya usa el mismo sistema visual del dashboard
+      para que no se sienta como otra aplicación dentro del mismo producto.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="lg:col-span-2 space-y-6">
+      <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+        <h3 class="text-xl font-semibold text-white">Información de perfil</h3>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <label class="form-control">
+            <span class="label-text text-slate-300">First Name</span>
+            <input type="text" placeholder="John" class="input input-bordered bg-slate-950/80 text-slate-100" value="John" />
+          </label>
+          <label class="form-control">
+            <span class="label-text text-slate-300">Last Name</span>
+            <input type="text" placeholder="Doe" class="input input-bordered bg-slate-950/80 text-slate-100" value="Doe" />
+          </label>
+        </div>
+
+        <label class="form-control mt-4">
+          <span class="label-text text-slate-300">Email Address</span>
+          <input type="email" placeholder="john@example.com" class="input input-bordered bg-slate-950/80 text-slate-100" value="john@example.com" />
+        </label>
+
+        <label class="form-control mt-4">
+          <span class="label-text text-slate-300">Bio</span>
+          <textarea class="textarea textarea-bordered h-24 bg-slate-950/80 text-slate-100" placeholder="Tell us about yourself..."></textarea>
+        </label>
+
+        <div class="mt-5 flex justify-end">
+          <button class="btn rounded-full border-none bg-cyan-300 text-slate-950 hover:bg-cyan-200">Save Changes</button>
+        </div>
+      </section>
+
+      <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+        <h3 class="text-xl font-semibold text-white">Security</h3>
+
+        <label class="form-control mt-6">
+          <span class="label-text text-slate-300">Current Password</span>
+          <input type="password" placeholder="••••••••" class="input input-bordered bg-slate-950/80 text-slate-100" />
+        </label>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <label class="form-control">
+            <span class="label-text text-slate-300">New Password</span>
+            <input type="password" placeholder="••••••••" class="input input-bordered bg-slate-950/80 text-slate-100" />
+          </label>
+          <label class="form-control">
+            <span class="label-text text-slate-300">Confirm Password</span>
+            <input type="password" placeholder="••••••••" class="input input-bordered bg-slate-950/80 text-slate-100" />
+          </label>
+        </div>
+
+        <div class="mt-5 flex justify-end">
+          <button class="btn btn-outline rounded-full border-white/15 text-slate-200 hover:bg-white/10">Update Password</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="space-y-6">
+      <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+        <h3 class="text-lg font-semibold text-white">Notifications</h3>
+        <div class="mt-5 space-y-4 text-slate-200">
+          <label class="label cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+            <span class="label-text text-slate-200">Email Notifications</span>
+            <input type="checkbox" class="toggle toggle-primary" [checked]="emailNotifications()" (change)="toggleSetting('email')" />
+          </label>
+          <label class="label cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+            <span class="label-text text-slate-200">Push Notifications</span>
+            <input type="checkbox" class="toggle toggle-primary" [checked]="pushNotifications()" (change)="toggleSetting('push')" />
+          </label>
+          <label class="label cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+            <span class="label-text text-slate-200">Weekly Digest</span>
+            <input type="checkbox" class="toggle toggle-primary" [checked]="weeklyDigest()" (change)="toggleSetting('weekly')" />
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+        <h3 class="text-lg font-semibold text-white">Preferences</h3>
+
+        <label class="label mt-5 cursor-pointer rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+          <span class="label-text text-slate-200">Dark Mode</span>
+          <input type="checkbox" class="toggle toggle-secondary" [checked]="darkMode()" (change)="toggleSetting('dark')" />
+        </label>
+
+        <label class="form-control mt-4">
+          <span class="label-text text-slate-300">Language</span>
+          <select class="select select-bordered w-full bg-slate-950/80 text-slate-100">
+            <option selected>English</option>
+            <option>Spanish</option>
+            <option>French</option>
+            <option>German</option>
+          </select>
+        </label>
+
+        <label class="form-control mt-4">
+          <span class="label-text text-slate-300">Timezone</span>
+          <select class="select select-bordered w-full bg-slate-950/80 text-slate-100">
+            <option selected>UTC-5 (Eastern Time)</option>
+            <option>UTC-8 (Pacific Time)</option>
+            <option>UTC+0 (GMT)</option>
+            <option>UTC+1 (Central European)</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="rounded-[2rem] border border-rose-400/25 bg-rose-400/10 p-6 shadow-xl shadow-slate-950/30">
+        <h3 class="text-lg font-semibold text-rose-100">Danger Zone</h3>
+        <p class="mt-2 text-sm text-rose-100/80">Irreversible actions</p>
+        <button class="btn btn-outline btn-sm mt-4 rounded-full border-rose-200/30 text-rose-100 hover:bg-rose-200/10">Delete Account</button>
+      </section>
+    </div>
+  </div>
+</div>

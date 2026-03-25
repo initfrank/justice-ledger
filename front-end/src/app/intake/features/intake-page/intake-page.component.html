@@ -1,0 +1,293 @@
+<div class="intake-shell">
+  <section class="hero-panel">
+    <p class="eyebrow">Canal confidencial · Sin cuenta pública</p>
+    <h1>Comparte tu reporte de forma segura y en tus propios términos.</h1>
+    <p class="hero-copy">
+      Este espacio está diseñado para recibir hechos con calma, claridad y respeto. Puedes enviar un reporte sin iniciar sesión.
+      Al finalizar, recibirás un token privado para dar seguimiento más adelante.
+    </p>
+
+    <div class="trust-grid" aria-label="Compromisos del canal">
+      <article>
+        <h2>Privacidad primero</h2>
+        <p>No necesitas crear una cuenta pública para comenzar.</p>
+      </article>
+      <article>
+        <h2>Información útil</h2>
+        <p>Pedimos datos estructurados y un relato libre para comprender lo ocurrido.</p>
+      </article>
+      <article>
+        <h2>Revisión reservada</h2>
+        <p>Los datos de contacto y materiales de apoyo se comparten solo con el equipo revisor.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="form-panel" *ngIf="!submissionResult(); else successState">
+    <div class="panel-header">
+      <p class="panel-kicker">Formulario de ingreso</p>
+      <h2>Reporte inicial</h2>
+      <p>
+        Completa los campos esenciales. Si no conoces un dato exacto, escribe la referencia más cercana disponible.
+      </p>
+    </div>
+
+    <div class="status-card validation" *ngIf="telemetry().validationErrors.length">
+      <h3>Revisa estos puntos antes de enviar</h3>
+      <ul>
+        <li *ngFor="let error of telemetry().validationErrors">{{ error }}</li>
+      </ul>
+    </div>
+
+    <div class="status-card failure" *ngIf="telemetry().phase === 'error'">
+      <h3>No fue posible registrar el reporte</h3>
+      <p>{{ telemetry().message }}</p>
+    </div>
+
+    <form [formGroup]="intakeForm" (ngSubmit)="submit()" novalidate>
+      <div class="form-grid">
+        <label>
+          <span>Fecha del incidente</span>
+          <input type="date" formControlName="incidentDate" />
+          <small>Usa la fecha más precisa que recuerdes.</small>
+          <strong *ngIf="fieldError('incidentDate', '')">{{ fieldError('incidentDate', '') }}</strong>
+        </label>
+
+        <label>
+          <span>Lugar o referencia</span>
+          <input type="text" formControlName="incidentLocation" placeholder="Ej. Colonia Centro, cerca del mercado" />
+          <small>Incluye barrio, municipio o una referencia reconocible.</small>
+          <strong *ngIf="fieldError('incidentLocation', 'Añade al menos una referencia breve.')">{{ fieldError('incidentLocation', 'Añade al menos una referencia breve.') }}</strong>
+        </label>
+
+        <label>
+          <span>Tipo de incidente</span>
+          <select formControlName="incidentType">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let option of incidentTypes" [value]="option">{{ option }}</option>
+          </select>
+          <small>Elige la categoría más cercana a lo que ocurrió.</small>
+          <strong *ngIf="fieldError('incidentType', '')">{{ fieldError('incidentType', '') }}</strong>
+        </label>
+
+        <label class="full-width">
+          <span>Personas involucradas</span>
+          <input type="text" formControlName="peopleInvolved" placeholder="Ej. Dos agentes uniformados y una vecina testigo" />
+          <small>Describe roles, cantidad aproximada o relación con los hechos.</small>
+          <strong *ngIf="fieldError('peopleInvolved', 'Añade una descripción mínima de las personas involucradas.')">{{ fieldError('peopleInvolved', 'Añade una descripción mínima de las personas involucradas.') }}</strong>
+        </label>
+
+        <label class="full-width">
+          <span>Preferencia para seguimiento</span>
+          <select formControlName="contactPreference">
+            <option value="">Selecciona una opción</option>
+            <option *ngFor="let option of contactPreferences" [value]="option">{{ option }}</option>
+          </select>
+          <small>No compartas datos sensibles aquí si no te sientes en condiciones de hacerlo.</small>
+          <strong *ngIf="fieldError('contactPreference', '')">{{ fieldError('contactPreference', '') }}</strong>
+        </label>
+
+        <label class="full-width narrative-field">
+          <span>Relato de lo ocurrido</span>
+          <textarea
+            rows="8"
+            formControlName="narrative"
+            placeholder="Cuéntanos qué pasó, cómo se desarrolló la situación y qué impacto tuvo."
+          ></textarea>
+          <small>Incluye secuencia, contexto y cualquier detalle que pueda ayudar a entender el caso.</small>
+          <strong *ngIf="fieldError('narrative', 'Comparte al menos 40 caracteres para contextualizar el caso.')">{{ fieldError('narrative', 'Comparte al menos 40 caracteres para contextualizar el caso.') }}</strong>
+        </label>
+      </div>
+
+      <section class="reviewer-section" aria-labelledby="confidential-contact-title">
+        <button
+          type="button"
+          class="section-toggle"
+          [attr.aria-expanded]="contactSectionOpen()"
+          aria-controls="confidential-contact-panel"
+          (click)="toggleContactSection()">
+          <div class="section-heading section-heading-compact">
+            <p class="section-kicker">Opcional · Solo para revisión interna</p>
+            <h3 id="confidential-contact-title">Contacto confidencial para seguimiento seguro</h3>
+            <p>
+              Si deseas que el equipo revisor pueda comunicarse contigo sin exponer estos datos en el reporte principal,
+              compártelos aquí. Puedes dejar toda esta sección en blanco.
+            </p>
+          </div>
+          <span class="section-toggle-indicator" [class.section-toggle-indicator-open]="contactSectionOpen()">⌄</span>
+        </button>
+
+        <div class="section-body" id="confidential-contact-panel" *ngIf="contactSectionOpen()">
+          <div class="form-grid section-grid">
+            <label>
+              <span>Nombre o alias</span>
+              <input type="text" formControlName="confidentialName" placeholder="Cómo quieres que te identifiquemos" />
+              <small>Puede ser un alias si prefieres no compartir tu nombre real.</small>
+            </label>
+
+            <label>
+              <span>Teléfono o mensajería segura</span>
+              <input type="text" formControlName="confidentialPhone" placeholder="Número o usuario seguro" />
+              <small>Comparte solo un canal que consideres seguro para ti.</small>
+            </label>
+
+            <label>
+              <span>Correo confidencial</span>
+              <input type="email" formControlName="confidentialEmail" placeholder="nombre@ejemplo.org" />
+              <small>Déjalo vacío si prefieres no usar correo.</small>
+              <strong *ngIf="fieldError('confidentialEmail', '')">{{ fieldError('confidentialEmail', '') }}</strong>
+            </label>
+
+            <label>
+              <span>Horario o ventana segura</span>
+              <input type="text" formControlName="confidentialSafeContactWindow" placeholder="Ej. 18:00 a 20:00, solo fines de semana" />
+              <small>Indica cuándo es menos riesgoso contactarte.</small>
+            </label>
+
+            <label class="full-width">
+              <span>Canal preferido</span>
+              <select formControlName="confidentialPreferredChannel">
+                <option value="">Selecciona una opción</option>
+                <option *ngFor="let option of confidentialChannelOptions" [value]="option">{{ option }}</option>
+              </select>
+              <small>Esto ayuda a no usar un medio que te ponga en riesgo.</small>
+            </label>
+
+            <label class="full-width">
+              <span>Indicaciones de seguridad para contactarte</span>
+              <textarea
+                rows="4"
+                formControlName="confidentialNotes"
+                placeholder="Ej. No dejar mensajes de voz, escribir primero por Signal, no llamar al trabajo."
+              ></textarea>
+              <small>Estas notas solo orientan al equipo revisor sobre cómo cuidarte en el seguimiento.</small>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="reviewer-section" aria-labelledby="evidence-title">
+        <button
+          type="button"
+          class="section-toggle"
+          [attr.aria-expanded]="evidenceSectionOpen()"
+          aria-controls="evidence-panel"
+          (click)="toggleEvidenceSection()">
+          <div class="section-heading section-heading-compact">
+            <p class="section-kicker">Opcional · Material de apoyo</p>
+            <h3 id="evidence-title">Evidencia y referencias para el equipo revisor</h3>
+            <p>
+              Puedes adjuntar materiales de este dispositivo o dejar referencias para que el equipo las solicite más adelante.
+              Estos elementos se tratan como acompañamiento reservado y no son obligatorios para enviar tu reporte.
+            </p>
+          </div>
+          <span class="section-toggle-indicator" [class.section-toggle-indicator-open]="evidenceSectionOpen()">⌄</span>
+        </button>
+
+        <div class="section-body" id="evidence-panel" *ngIf="evidenceSectionOpen()">
+          <div class="evidence-actions">
+            <label class="upload-card" for="evidenceFiles">
+              <span class="upload-title">Seleccionar archivos</span>
+              <span class="upload-copy">Fotos, videos, audios, documentos u otros materiales guardados en este dispositivo.</span>
+              <input id="evidenceFiles" type="file" multiple (change)="handleEvidenceFiles($event)" />
+            </label>
+
+            <div class="evidence-card">
+              <h4>Agregar un enlace</h4>
+              <label>
+                <span>Enlace</span>
+                <input type="url" formControlName="evidenceLinkUrl" placeholder="https://..." />
+              </label>
+              <label>
+                <span>Nota breve</span>
+                <input type="text" formControlName="evidenceLinkDescription" placeholder="Qué muestra este enlace o por qué es relevante" />
+              </label>
+              <button id="addEvidenceLinkButton" type="button" class="secondary-button" (click)="addEvidenceLink()">Agregar enlace</button>
+            </div>
+
+            <div class="evidence-card">
+              <h4>Agregar una referencia sin archivo</h4>
+              <label>
+                <span>Descripción</span>
+                <textarea
+                  rows="4"
+                  formControlName="evidenceNoteDescription"
+                  placeholder="Ej. La vecina grabó un video y puede compartirlo solo si el equipo la contacta con cuidado."
+                ></textarea>
+              </label>
+              <button id="addEvidenceNoteButton" type="button" class="secondary-button" (click)="addEvidenceNote()">Guardar referencia</button>
+            </div>
+          </div>
+
+          <div class="status-card validation inline-status" *ngIf="evidenceError()">
+            <p>{{ evidenceError() }}</p>
+          </div>
+
+          <div class="evidence-summary" *ngIf="evidenceDrafts().length; else noEvidenceState">
+            <div class="evidence-summary-header">
+              <h4>Material reservado incorporado</h4>
+              <span>{{ evidenceDrafts().length }} elemento{{ evidenceDrafts().length === 1 ? '' : 's' }}</span>
+            </div>
+
+            <ul>
+              <li *ngFor="let item of evidenceDrafts()">
+                <div>
+                  <p>{{ item.name }}</p>
+                  <small>
+                    {{ evidenceKindLabel(item.kind) }}
+                    <ng-container *ngIf="item.sourceUrl"> · {{ item.sourceUrl }}</ng-container>
+                    <ng-container *ngIf="formatBytes(item.sizeBytes)"> · {{ formatBytes(item.sizeBytes) }}</ng-container>
+                  </small>
+                  <small *ngIf="item.description">{{ item.description }}</small>
+                </div>
+                <button type="button" class="ghost-button" (click)="removeEvidence(item.clientId)">Quitar</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <ng-template #noEvidenceState>
+          <div class="evidence-empty">
+            <p>Aún no has agregado materiales de apoyo. Puedes enviar el reporte sin esta sección.</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <div class="submit-row">
+        <p>
+          Al enviar, generaremos un token privado. Guárdalo fuera de este dispositivo si crees que alguien más podría revisarlo.
+        </p>
+        <button type="submit" [disabled]="isSubmitting()">
+          <span *ngIf="!isSubmitting(); else submittingLabel">Enviar reporte</span>
+          <ng-template #submittingLabel>Enviando…</ng-template>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <ng-template #successState>
+    <section class="success-panel">
+      <p class="panel-kicker">Reporte recibido</p>
+      <h2>Guarda tu token privado en un lugar seguro.</h2>
+      <p>
+        Tu reporte quedó registrado. Este token es la referencia privada para continuar el seguimiento sin crear una cuenta pública.
+      </p>
+
+      <div class="token-card" aria-label="Token privado del caso">
+        <span>Token privado</span>
+        <strong>{{ submissionResult()?.caseToken }}</strong>
+      </div>
+
+      <dl>
+        <div>
+          <dt>Fecha de recepción</dt>
+          <dd>{{ submissionResult()?.submittedAt | date:'medium':'UTC':'es' }}</dd>
+        </div>
+        <div>
+          <dt>Próximo paso recomendado</dt>
+          <dd>Conserva este token y vuelve a compartirlo solo por canales seguros.</dd>
+        </div>
+      </dl>
+    </section>
+  </ng-template>
+</div>

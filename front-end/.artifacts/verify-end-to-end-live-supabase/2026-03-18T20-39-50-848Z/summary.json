@@ -1,0 +1,45 @@
+{
+  "commandName": "verify:end-to-end-live-supabase",
+  "startedAt": "2026-03-18T20:39:50.850Z",
+  "result": "blocked-preflight",
+  "blockedReasons": [
+    {
+      "blockingPhase": "supabase-readiness",
+      "reason": "missing-config",
+      "detail": "Missing Supabase URL env var. Set one of: JL_SUPABASE_URL or SUPABASE_URL.",
+      "guidance": "Provide the project URL for the authoritative Supabase instance used by intake/reviewer/public reads."
+    },
+    {
+      "blockingPhase": "supabase-readiness",
+      "reason": "missing-config",
+      "detail": "Missing Supabase anonymous key env var. Set one of: JL_SUPABASE_ANON_KEY or SUPABASE_ANON_KEY.",
+      "guidance": "Provide the live anonymous key outside source control so the no-fallback path can initialize."
+    },
+    {
+      "blockingPhase": "runtime-target",
+      "reason": "missing-runtime-url",
+      "detail": "Missing app runtime URL. Set one of: JL_APP_URL, APP_URL, or E2E_BASE_URL.",
+      "guidance": "Point the harness at the real running app before starting the assembled walkthrough."
+    },
+    {
+      "blockingPhase": "reviewer-auth-session",
+      "reason": "missing-reviewer-session",
+      "detail": "No reviewer session readiness detected. Provide JL_REVIEWER_STATE/REVIEWER_SESSION_STATE, save browser state under .gsd/browser-state/, or set reviewer credentials env vars.",
+      "guidance": "Prime a reviewer-authenticated session before the queue/detail walkthrough so reviewer routes can prove the live loop."
+    }
+  ],
+  "stageOrder": [
+    "/intake submission",
+    "reviewer queue visibility",
+    "reviewer case detail visibility",
+    "moderation/publication persistence",
+    "/actores visibility",
+    "/actores/:slug visibility"
+  ],
+  "artifacts": {
+    "runArtifactDir": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-39-50-848Z",
+    "blocked": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-39-50-848Z\\blocked.json",
+    "summary": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-39-50-848Z\\summary.json",
+    "timeline": ".artifacts\\verify-end-to-end-live-supabase\\2026-03-18T20-39-50-848Z\\timeline.log"
+  }
+}

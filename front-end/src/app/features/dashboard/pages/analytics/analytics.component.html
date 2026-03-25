@@ -1,0 +1,132 @@
+<div class="space-y-6">
+  <header class="rounded-[2rem] border border-cyan-300/15 bg-slate-900/70 p-6 shadow-2xl shadow-cyan-950/20">
+    <p class="text-xs uppercase tracking-[0.3em] text-cyan-300/70">Analítica operativa</p>
+    <h2 class="mt-2 text-3xl font-semibold text-white">Señales y volumen del sistema</h2>
+    <p class="mt-3 max-w-3xl text-sm text-slate-300">
+      Esta vista sigue siendo un panel de referencia, pero ahora usa el mismo lenguaje visual del dashboard revisor:
+      superficies oscuras, contraste alto y jerarquía sobria.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Resumen</p>
+          <h3 class="mt-2 text-xl font-semibold text-white">Visibilidad general</h3>
+        </div>
+        <span class="badge badge-outline border-cyan-300/25 text-cyan-100">Plantilla</span>
+      </div>
+
+      <div class="mt-6 flex h-64 items-center justify-center rounded-[1.5rem] border border-white/10 bg-white/[0.04] text-center text-slate-400">
+        <div>
+          <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Gráfico pendiente</p>
+          <p class="mt-3 text-base text-slate-300">Aquí iría la visualización de tráfico o actividad.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-4">
+          <p class="text-sm text-slate-400">Page Views</p>
+          <p class="mt-2 text-3xl font-semibold text-cyan-100">31.2K</p>
+          <p class="mt-2 text-sm text-emerald-300">↗︎ 14% desde el mes anterior</p>
+        </div>
+        <div class="rounded-[1.4rem] border border-white/10 bg-white/[0.04] p-4">
+          <p class="text-sm text-slate-400">Unique Visitors</p>
+          <p class="mt-2 text-3xl font-semibold text-cyan-100">12.5K</p>
+          <p class="mt-2 text-sm text-emerald-300">↗︎ 8% desde el mes anterior</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+      <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Embudo</p>
+      <h3 class="mt-2 text-xl font-semibold text-white">Conversión</h3>
+
+      <div class="mt-6 space-y-5 text-sm text-slate-200">
+        <div>
+          <div class="mb-2 flex justify-between">
+            <span>Visitors</span>
+            <span>12,500</span>
+          </div>
+          <progress class="progress progress-primary w-full" value="100" max="100"></progress>
+        </div>
+        <div>
+          <div class="mb-2 flex justify-between">
+            <span>Sign Ups</span>
+            <span>4,200</span>
+          </div>
+          <progress class="progress progress-secondary w-full" value="34" max="100"></progress>
+        </div>
+        <div>
+          <div class="mb-2 flex justify-between">
+            <span>Active Users</span>
+            <span>2,100</span>
+          </div>
+          <progress class="progress progress-accent w-full" value="17" max="100"></progress>
+        </div>
+        <div>
+          <div class="mb-2 flex justify-between">
+            <span>Paying Customers</span>
+            <span>890</span>
+          </div>
+          <progress class="progress progress-success w-full" value="7" max="100"></progress>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-xl shadow-slate-950/30">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Fuentes</p>
+        <h3 class="mt-2 text-xl font-semibold text-white">Origen del tráfico</h3>
+      </div>
+      <span class="text-sm text-slate-400">Vista de referencia</span>
+    </div>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="table text-slate-200">
+        <thead class="text-slate-400">
+          <tr>
+            <th>Source</th>
+            <th>Visitors</th>
+            <th>Bounce Rate</th>
+            <th>Avg. Duration</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-medium text-white">Direct</td>
+            <td>5,234</td>
+            <td>32%</td>
+            <td>4m 12s</td>
+            <td><span class="text-emerald-300">↗︎ 12%</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium text-white">Organic Search</td>
+            <td>3,891</td>
+            <td>28%</td>
+            <td>5m 45s</td>
+            <td><span class="text-emerald-300">↗︎ 8%</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium text-white">Social Media</td>
+            <td>2,156</td>
+            <td>45%</td>
+            <td>2m 30s</td>
+            <td><span class="text-rose-300">↘︎ 3%</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium text-white">Referral</td>
+            <td>1,219</td>
+            <td>25%</td>
+            <td>6m 18s</td>
+            <td><span class="text-emerald-300">↗︎ 15%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

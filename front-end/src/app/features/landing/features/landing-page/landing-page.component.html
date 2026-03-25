@@ -1,0 +1,158 @@
+<section class="landing-shell">
+  <div class="landing-backdrop"></div>
+
+  <header class="landing-topbar">
+    <div class="brand-lockup">
+      <span class="brand-mark">JL</span>
+      <div>
+        <p class="eyebrow">Justice Ledger</p>
+        <h1>Portada de eventos</h1>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="Navegación principal">
+      @for (link of navLinks; track link.route) {
+        <button type="button" class="nav-link" (click)="goTo(link.route)">
+          {{ link.label }}
+        </button>
+      }
+    </nav>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero-column">
+      <p class="eyebrow">Edición pública</p>
+      <h2>Una primera plana para leer el pulso reciente del archivo.</h2>
+      <p class="hero-copy">
+        La portada ya no funciona como un directorio. Ahora organiza los eventos visibles como si fueran una edición: lo corroborado por un lado y lo todavía no probado por otro, con navegación discreta en la franja superior.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">{{ corroboratedEvents().length }}</span>
+          <span class="hero-stat-label">corroborados</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">{{ unprovenEvents().length }}</span>
+          <span class="hero-stat-label">no probados</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="primary-button" (click)="goTo('/eventos')">Abrir archivo completo</button>
+        <button type="button" class="secondary-button" (click)="goTo('/intake')">Enviar un reporte</button>
+      </div>
+
+      <div class="editor-note">
+        <p class="panel-label">Nota editorial</p>
+        <p>
+          La clasificación visible depende del estado público actual. Si un caso todavía no llega a <strong>published</strong>, aparece en la pestaña de no probados aunque ya tenga una ficha pública preliminar.
+        </p>
+      </div>
+    </section>
+
+    <section class="newsroom-column" aria-label="Portada editorial de eventos">
+      <div class="news-tabs" role="tablist" aria-label="Filtros editoriales">
+        <button
+          type="button"
+          role="tab"
+          class="news-tab"
+          [class.news-tab-active]="isActiveTab('corroborated')"
+          [attr.aria-selected]="isActiveTab('corroborated')"
+          (click)="setActiveTab('corroborated')">
+          <span>Corroborados</span>
+          <strong>{{ tabCount('corroborated') }}</strong>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="news-tab"
+          [class.news-tab-active]="isActiveTab('unproven')"
+          [attr.aria-selected]="isActiveTab('unproven')"
+          (click)="setActiveTab('unproven')">
+          <span>No probados</span>
+          <strong>{{ tabCount('unproven') }}</strong>
+        </button>
+      </div>
+
+      <div class="news-ledger">
+        <div class="ledger-headline-block">
+          <p class="section-kicker">Edición actual</p>
+          <h3>{{ tabHeadline() }}</h3>
+          <p>{{ tabDeck() }}</p>
+        </div>
+
+        @if (telemetry().phase === 'loading' && !featuredEvent()) {
+          <div class="state-panel newsroom-state">
+            <p class="panel-label">Cargando</p>
+            <h3>Armando la primera plana…</h3>
+          </div>
+        } @else if (featuredEvent(); as featured) {
+          <article class="lead-story">
+            <div class="lead-story-meta">
+              <span class="lead-label">Titular principal</span>
+              <span class="lead-date">{{ featured.latestAccusationAt | date:'d MMM y':'UTC':'es' }}</span>
+            </div>
+
+            <div class="lead-story-body">
+              <h4>{{ featured.actorDisplayName }}</h4>
+              @if (featured.actorRole) {
+                <p class="lead-role">{{ featured.actorRole }}</p>
+              }
+              <p class="lead-summary">{{ previewSummary(featured) }}</p>
+            </div>
+
+            <div class="lead-story-footer">
+              <div class="status-group">
+                @for (status of featured.statuses; track status.value) {
+                  <span [class]="statusTone(status)">{{ status.label }}</span>
+                }
+              </div>
+              <div class="lead-facts">
+                @if (featured.cityRegion) {
+                  <span>{{ featured.cityRegion }}</span>
+                }
+                <span>{{ accusationLabel(featured.accusationCount) }}</span>
+              </div>
+            </div>
+
+            <button type="button" class="route-button" (click)="goTo('/eventos/' + featured.slug)">
+              Leer evento
+            </button>
+          </article>
+
+          @if (secondaryEvents().length) {
+            <div class="secondary-ledger">
+              @for (record of secondaryEvents(); track record.slug) {
+                <article class="secondary-story">
+                  <div class="secondary-story-head">
+                    <div>
+                      <p class="story-city">{{ record.cityRegion || 'Sin región pública' }}</p>
+                      <h5>{{ record.actorDisplayName }}</h5>
+                    </div>
+                    <span class="story-date">{{ record.latestAccusationAt | date:'d MMM':'UTC':'es' }}</span>
+                  </div>
+
+                  <p class="secondary-summary">{{ previewSummary(record) }}</p>
+
+                  <div class="secondary-story-footer">
+                    <span class="event-count">{{ accusationLabel(record.accusationCount) }}</span>
+                    <button type="button" class="inline-link" (click)="goTo('/eventos/' + record.slug)">Leer</button>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        } @else {
+          <div class="state-panel newsroom-state">
+            <p class="panel-label">Sin material</p>
+            <h3>{{ emptyHeadline() }}</h3>
+            <p>
+              Cuando existan registros públicos en esta categoría, aparecerán aquí como parte de la portada editorial.
+            </p>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+</section>

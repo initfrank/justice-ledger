@@ -1,0 +1,139 @@
+<section class="min-h-screen bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_24%),linear-gradient(180deg,#020617_0%,#0f172a_40%,#111827_100%)] text-slate-100" data-testid="public-actor-detail-page">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <nav class="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+      <a routerLink="/eventos" class="transition hover:text-cyan-100">Eventos públicos</a>
+      <span>•</span>
+      <span data-testid="public-actor-detail-slug">{{ currentSlug() || 'sin-slug' }}</span>
+    </nav>
+
+    <div class="flex flex-wrap gap-3">
+      <button class="btn btn-sm rounded-full border-white/15 bg-transparent text-slate-200 hover:bg-white/10" (click)="goBack()">
+        Volver
+      </button>
+      <button class="btn btn-sm rounded-full border-white/15 bg-transparent text-slate-200 hover:bg-white/10" (click)="reload()">
+        Recargar
+      </button>
+    </div>
+
+    @if (telemetry().phase === 'loading' && !record()) {
+      <div class="rounded-[2rem] border border-white/10 bg-slate-950/55 p-8 text-center text-slate-300" data-testid="public-actor-detail-loading">
+        Cargando evento público…
+      </div>
+    } @else if (loadError()) {
+      <div class="rounded-[2rem] border border-rose-400/25 bg-rose-400/10 p-6 text-rose-100" data-testid="public-actor-detail-error">
+        <h1 class="text-2xl font-semibold">No pudimos abrir este evento público</h1>
+        <p class="mt-3 text-sm leading-6">{{ loadError() }}</p>
+        <p class="mt-3 text-sm text-rose-50/90">La ruta principal quedó detenida sin fallback demo/local para que el estado real de lectura pública siga siendo visible.</p>
+        <a routerLink="/eventos" class="btn mt-5 rounded-full border-none bg-cyan-300 text-slate-950 hover:bg-cyan-200">
+          Volver al listado
+        </a>
+      </div>
+    } @else if (record(); as actorRecord) {
+      <header class="grid gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(19rem,1fr)] xl:items-start">
+        <div class="rounded-[2rem] border border-cyan-300/20 bg-slate-950/75 p-6 shadow-2xl shadow-cyan-950/20 sm:p-8">
+          <p class="text-xs uppercase tracking-[0.32em] text-cyan-200/70">Evento público acotado</p>
+          <h1 class="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl" data-testid="public-actor-detail-name">
+            {{ actorRecord.actorDisplayName }}
+          </h1>
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-300">
+            @if (actorRecord.actorRole) {
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">{{ actorRecord.actorRole }}</span>
+            }
+            @if (actorRecord.cityRegion) {
+              <span>{{ actorRecord.cityRegion }}</span>
+            }
+            <span class="text-slate-600">•</span>
+            <span>{{ actorRecord.accusationCount === 1 ? '1 señalamiento público' : actorRecord.accusationCount + ' señalamientos públicos' }}</span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2" data-testid="public-actor-detail-statuses">
+            @for (status of actorRecord.statuses; track status.value) {
+              <span class="rounded-full border px-3 py-2 text-xs font-medium" [class]="statusTone(status)">
+                {{ status.label }}
+              </span>
+            }
+          </div>
+
+          <p class="mt-6 max-w-3xl text-sm leading-7 text-slate-300">
+            Esta ficha resume únicamente información aprobada para difusión pública. No incluye datos de contacto,
+            testigos, domicilios, evidencia privada ni narrativas íntegras del expediente interno.
+          </p>
+        </div>
+
+        <aside class="rounded-[2rem] border border-white/10 bg-slate-950/55 p-6">
+          <p class="text-xs uppercase tracking-[0.25em] text-slate-500">Resumen acotado</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div>
+              <dt class="text-slate-400">Última actualización visible</dt>
+              <dd class="text-white">{{ actorRecord.latestAccusationAt | date:'d MMM y, HH:mm':'UTC':'es' }}</dd>
+            </div>
+            <div>
+              <dt class="text-slate-400">Síntesis públicas enlazadas</dt>
+              <dd class="text-white">{{ actorRecord.accusationCount }}</dd>
+            </div>
+            <div>
+              <dt class="text-slate-400">Casos públicos enlazados</dt>
+              <dd class="text-white">{{ actorRecord.sourceCaseTokens.length }}</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <section class="rounded-[2rem] border border-white/10 bg-slate-950/60 p-6 shadow-xl shadow-slate-950/25" data-testid="public-actor-rollup-list">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.28em] text-slate-500">Rollup de acusaciones</p>
+            <h2 class="mt-2 text-2xl font-semibold text-white">Señalamientos públicos vinculados</h2>
+          </div>
+          <p class="text-sm text-slate-400">{{ actorRecord.sourceCaseTokens.length }} token(s) de caso público enlazado(s)</p>
+        </div>
+
+        <div class="mt-6 grid gap-4">
+          @for (entry of actorRecord.accusationRollup; track entry.id) {
+            <article class="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5" data-testid="public-actor-rollup-entry">
+              <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                <div class="min-w-0 space-y-4">
+                  <div class="flex flex-wrap items-center gap-3 text-sm text-slate-300">
+                    <span class="rounded-full border px-3 py-2 text-xs font-medium" [class]="statusTone(entry.status)" data-testid="public-actor-rollup-status">
+                      {{ entry.status.label }}
+                    </span>
+                    <span class="uppercase tracking-[0.24em] text-slate-500">{{ entry.caseToken }}</span>
+                    @if (entry.cityRegion) {
+                      <span>{{ entry.cityRegion }}</span>
+                    }
+                  </div>
+
+                  <div>
+                    @if (entry.actorRole) {
+                      <p class="text-sm text-cyan-100/85">{{ entry.actorRole }}</p>
+                    }
+                    <p class="mt-2 text-base leading-7 text-slate-200">{{ entry.incidentSummary }}</p>
+                  </div>
+
+                  @if (entry.tags.length) {
+                    <div class="flex flex-wrap gap-2" data-testid="public-actor-rollup-tags">
+                      @for (tag of entry.tags; track tag) {
+                        <span class="rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-xs text-slate-200">#{{ tag }}</span>
+                      }
+                    </div>
+                  }
+                </div>
+
+                <dl class="grid gap-3 text-sm text-slate-300 lg:min-w-56 lg:text-right">
+                  <div>
+                    <dt class="text-slate-500">Registrado</dt>
+                    <dd class="text-white">{{ entry.createdAt | date:'d MMM y':'UTC':'es' }}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-slate-500">Visible desde</dt>
+                    <dd class="text-white">{{ entry.updatedAt | date:'d MMM y, HH:mm':'UTC':'es' }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</section>
